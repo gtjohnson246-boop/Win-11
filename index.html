@@ -368,6 +368,35 @@
     }
     .update-overlay.active { display: flex; }
 
+    /* Simulated 000 Virus Overlay */
+    .zero-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10005;
+      background: #060608;
+      color: #4ade80;
+      font-family: Consolas, "Lucida Console", "Courier New", monospace;
+      display: none;
+      flex-direction: column;
+      padding: 24px;
+      overflow: hidden;
+    }
+    .zero-overlay.active { display: flex; }
+    .zero-banner {
+      color: #ff5c5c;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .zero-stream {
+      flex: 1;
+      font-size: 13px;
+      line-height: 1.35;
+      word-break: break-all;
+      overflow: hidden;
+      opacity: 0.92;
+    }
+
     /* Simulated Keyboard Not Found (F1) Screen — total soft-lock */
     .kbd-overlay {
       position: fixed;
@@ -843,6 +872,10 @@
         <span class="emoji">🔥</span>
         <span>The Average Virus</span>
       </div>
+      <div class="desk-icon" onclick="startZeroVirusSim()">
+        <span class="emoji">0️⃣</span>
+        <span>000 Virus (Sim)</span>
+      </div>
       <div class="desk-icon" onclick="triggerKeyboardError()">
         <span class="emoji">⌨️</span>
         <span>No Keyboard (F1)</span>
@@ -1021,8 +1054,15 @@ Type 'help' for commands.
     <div class="ctx-sep"></div>
     <button class="ctx-item" onclick="lockScreen()">🔒 Lock Screen</button>
     <button class="ctx-item" onclick="startWindowsUpdateSim()">⬇️ Windows Update (Sim)</button>
+    <button class="ctx-item" onclick="startZeroVirusSim()">0️⃣ 000 Virus (Sim)</button>
     <button class="ctx-item" onclick="triggerKeyboardError()">⌨️ No Keyboard (F1 Lock)</button>
     <button class="ctx-item" onclick="triggerBrickScreen()">🧱 Brick (Recovery)</button>
+  </div>
+
+  <!-- Simulated 000 Virus Screen -->
+  <div class="zero-overlay" id="zeroOverlay">
+    <div class="zero-banner">000 VIRUS SIMULATION — ZERO-FLOOD OVERRIDE (0x00000000)</div>
+    <div class="zero-stream" id="zeroStream"></div>
   </div>
 
   <!-- Simulated Keyboard Not Found (F1) — complete simulation lock -->
@@ -1065,6 +1105,7 @@ Type 'help' for commands.
       <div class="app-tile" data-name="security antivirus scan" onclick="launchFromStart('av')"><span class="ico">🛡️</span><span>Security</span></div>
       <div class="app-tile" data-name="idiot virus sim meme bsod" onclick="launchIdiotFromStart()"><span class="ico">☻</span><span>Idiot Sim</span></div>
       <div class="app-tile" data-name="the average virus 100 tabs thermal 90d" onclick="launchAverageFromStart()"><span class="ico">🔥</span><span>Average Virus</span></div>
+      <div class="app-tile" data-name="000 virus zero flood" onclick="launchZeroFromStart()"><span class="ico">0️⃣</span><span>000 Virus</span></div>
       <div class="app-tile" data-name="windows update" onclick="launchUpdateFromStart()"><span class="ico">⬇️</span><span>Update Sim</span></div>
       <div class="app-tile" data-name="keyboard error no keyboard f1 bios" onclick="launchKeyboardErrorFromStart()"><span class="ico">⌨️</span><span>No Keyboard</span></div>
     </div>
@@ -1087,6 +1128,7 @@ Type 'help' for commands.
       <button class="tb-btn" title="Settings" onclick="openApp('settings')">⚙️</button>
       <button class="tb-btn" title="YouAreAnIdiot (Simulation)" onclick="startIdiotSim()">☻</button>
       <button class="tb-btn" title="The Average Virus (Simulation)" onclick="startAverageVirusSim()">🔥</button>
+      <button class="tb-btn" title="000 Virus (Simulation)" onclick="startZeroVirusSim()">0️⃣</button>
       <button class="tb-btn" title="Keyboard Not Found (F1 Lock)" onclick="triggerKeyboardError()">⌨️</button>
       <button class="brick-tb-btn" title="Simulate Brick / Recovery Screen" onclick="triggerBrickScreen()">Brick</button>
     </div>
@@ -1199,11 +1241,13 @@ Type 'help' for commands.
     let locked = false;
     let updating = false;
     let keyboardLocked = false;
+    let zeroRunning = false;
     let simInterval = null;
     let avgInterval = null;
+    let zeroInterval = null;
 
     function systemBlocked() {
-      return bricked || thermalShutdown || locked || updating || keyboardLocked;
+      return bricked || thermalShutdown || locked || updating || keyboardLocked || zeroRunning;
     }
 
     // Intercept EVERY input event when Keyboard Not Found (F1) is active
@@ -1228,7 +1272,9 @@ Type 'help' for commands.
       if (keyboardLocked) return;
       clearInterval(simInterval);
       clearInterval(avgInterval);
+      clearInterval(zeroInterval);
       simRunning = false;
+      zeroRunning = false;
       bricked = false;
       thermalShutdown = false;
       locked = false;
@@ -1238,8 +1284,51 @@ Type 'help' for commands.
       if (document.activeElement) document.activeElement.blur();
       document.querySelectorAll(".idiot-popup, .avg-popup").forEach(el => el.remove());
       document.querySelectorAll(".window").forEach(w => w.classList.remove("active", "maximized"));
-      document.querySelectorAll(".bsod-overlay, .thermal-overlay, .recovery-overlay, .lock-overlay, .update-overlay, .reboot-overlay").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".bsod-overlay, .thermal-overlay, .recovery-overlay, .lock-overlay, .update-overlay, .reboot-overlay, .zero-overlay").forEach(el => el.classList.remove("active"));
       document.getElementById("kbdOverlay").classList.add("active");
+    }
+
+    // Simulated 000 Virus -> zero flood -> simulated reboot
+    function launchZeroFromStart() {
+      closeMenus();
+      startZeroVirusSim();
+    }
+
+    function startZeroVirusSim() {
+      if (simRunning || systemBlocked()) return;
+      simRunning = true;
+      zeroRunning = true;
+      closeMenus();
+      document.querySelectorAll(".idiot-popup, .avg-popup").forEach(el => el.remove());
+      document.querySelectorAll(".window").forEach(w => w.classList.remove("active", "maximized"));
+
+      const overlay = document.getElementById("zeroOverlay");
+      const stream = document.getElementById("zeroStream");
+      stream.textContent = "";
+      overlay.classList.add("active");
+
+      let ticks = 0;
+      const chunk = "000 0000 00000000 0x00000000 ".repeat(14);
+      zeroInterval = setInterval(() => {
+        if (keyboardLocked) {
+          clearInterval(zeroInterval);
+          return;
+        }
+        stream.textContent += chunk;
+        if (stream.textContent.length > 9000) {
+          stream.textContent = stream.textContent.slice(-6000);
+        }
+        ticks++;
+        if (ticks >= 24) {
+          clearInterval(zeroInterval);
+          setTimeout(() => {
+            if (keyboardLocked) return;
+            overlay.classList.remove("active");
+            zeroRunning = false;
+            triggerReboot();
+          }, 400);
+        }
+      }, 90);
     }
 
     function focusWin(win) {
@@ -1276,7 +1365,7 @@ Type 'help' for commands.
 
     // Lock Screen & Windows Update
     function lockScreen() {
-      if (bricked || thermalShutdown || updating || keyboardLocked) return;
+      if (bricked || thermalShutdown || updating || keyboardLocked || zeroRunning) return;
       locked = true;
       closeMenus();
       updateClock();
@@ -1331,7 +1420,7 @@ Type 'help' for commands.
       e.preventDefault();
       const menu = document.getElementById("ctxMenu");
       const maxX = window.innerWidth - 225;
-      const maxY = window.innerHeight - 260;
+      const maxY = window.innerHeight - 290;
       menu.style.left = `${Math.min(e.clientX, maxX)}px`;
       menu.style.top = `${Math.min(e.clientY, maxY)}px`;
       menu.classList.add("open");
@@ -1497,7 +1586,7 @@ Type 'help' for commands.
       const cmd = raw.toLowerCase();
       if (!cmd) return;
       if (cmd === "help") {
-        appendTerm("Commands: help, clear, neofetch, scan, update, lock, keyboard, brick");
+        appendTerm("Commands: help, clear, neofetch, scan, update, lock, 000, keyboard, brick");
       } else if (cmd === "clear") {
         document.getElementById("termOut").textContent = "";
       } else if (cmd === "neofetch") {
@@ -1509,6 +1598,8 @@ Type 'help' for commands.
         startWindowsUpdateSim();
       } else if (cmd === "lock") {
         lockScreen();
+      } else if (cmd === "000") {
+        startZeroVirusSim();
       } else if (cmd === "keyboard") {
         triggerKeyboardError();
       } else if (cmd === "brick") {
@@ -1658,7 +1749,9 @@ Type 'help' for commands.
       if (keyboardLocked) return;
       clearInterval(simInterval);
       clearInterval(avgInterval);
+      clearInterval(zeroInterval);
       simRunning = false;
+      zeroRunning = false;
       thermalShutdown = false;
       updating = false;
       locked = false;
@@ -1672,6 +1765,7 @@ Type 'help' for commands.
       document.getElementById("thermalOverlay").classList.remove("active");
       document.getElementById("lockOverlay").classList.remove("active");
       document.getElementById("updateOverlay").classList.remove("active");
+      document.getElementById("zeroOverlay").classList.remove("active");
       document.getElementById("recoveryOverlay").classList.add("active");
     }
 
