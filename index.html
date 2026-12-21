@@ -46,6 +46,14 @@
         #071916;
     }
 
+    body.theme-crimson {
+      background:
+        radial-gradient(circle at 22% 24%, rgba(244, 63, 94, 0.48), transparent 45%),
+        radial-gradient(circle at 78% 30%, rgba(251, 146, 60, 0.42), transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(190, 24, 93, 0.35), transparent 50%),
+        #180912;
+    }
+
     .snap-preview {
       position: fixed;
       top: 6px;
@@ -66,6 +74,20 @@
       height: calc(100vh - 48px);
       padding: 14px;
       overflow: hidden;
+    }
+
+    .desktop-banner {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 5;
     }
 
     .desktop-icons {
@@ -156,6 +178,10 @@
       font-size: 13.5px;
     }
 
+    textarea.notepad, input.text-field {
+      user-select: text;
+    }
+
     textarea.notepad {
       width: 100%;
       height: 100%;
@@ -166,7 +192,16 @@
       font-family: Consolas, "Courier New", monospace;
       font-size: 14px;
       resize: none;
-      user-select: text;
+    }
+
+    input.text-field {
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
     }
 
     .file-grid {
@@ -283,9 +318,59 @@
       transition: width 0.15s linear;
     }
 
+    .proc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 8px;
+    }
+    .proc-table th, .proc-table td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .battery-toast {
+      position: fixed;
+      right: 16px;
+      bottom: 60px;
+      width: 300px;
+      background: rgba(24, 24, 28, 0.94);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 9600;
+    }
+    .battery-toast.active { display: flex; }
+
+    .ransom-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10005;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 4, 8, 0.92);
+      padding: 20px;
+    }
+    .ransom-overlay.active { display: flex; }
+    .ransom-card {
+      width: 100%;
+      max-width: 440px;
+      background: #1b0b10;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
     .ctx-menu {
       position: fixed;
-      width: 215px;
+      width: 225px;
       background: var(--acrylic);
       backdrop-filter: blur(24px);
       border: 1px solid var(--border);
@@ -702,6 +787,24 @@
       font-family: "Segoe UI", system-ui, sans-serif;
     }
     .bsod-overlay.active { display: flex; }
+    .bsod-overlay.style-win10 { background: #106ebe; }
+    .bsod-overlay.style-xp {
+      background: #0000aa;
+      font-family: Consolas, "Courier New", monospace;
+      padding: 8vw;
+    }
+    .qr-box {
+      width: 84px;
+      height: 84px;
+      background: #fff;
+      color: #106ebe;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      border-radius: 4px;
+      margin-bottom: 18px;
+    }
     .bsod-face { font-size: 96px; font-weight: 300; margin-bottom: 20px; line-height: 1; }
     .bsod-text { font-size: 24px; max-width: 720px; line-height: 1.4; margin-bottom: 24px; }
     .bsod-progress { font-size: 22px; margin-bottom: 28px; }
@@ -951,6 +1054,28 @@
 </head>
 <body>
   <div class="snap-preview" id="snapPreview"></div>
+  <div class="desktop-banner" id="desktopBanner">User — Windows 11 Mockup</div>
+
+  <div class="battery-toast" id="batteryToast">
+    <div style="font-weight:700; color:#fde047;">🔋 Low Battery — 1% Remaining (Sim)</div>
+    <div style="font-size:12.5px; color:var(--muted);">Your PC may hibernate soon unless plugged in.</div>
+    <button type="button" class="sub-btn" onclick="plugInCharger()">Plug in Charger</button>
+  </div>
+
+  <div class="ransom-overlay" id="ransomOverlay">
+    <div class="ransom-card">
+      <h3 style="margin-top:0; color:#fca5a5;">🔒 Mock Locker Puzzle</h3>
+      <p style="font-size:13px; color:var(--muted);">Solve the riddle to unlock your simulated files: What has keys that open no locks, space but no room, and you can enter without going inside?</p>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <input type="text" class="text-field" id="riddleInput" placeholder="Type 1-word answer..." style="flex:1;" />
+        <button type="button" class="sub-btn" onclick="checkRiddle()">Unlock</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <button type="button" class="sub-btn" onclick="mashDecrypt()">Button Mash (<span id="mashCount">0</span>/8)</button>
+        <span id="riddleMsg" style="font-size:12px; color:#fca5a5;"></span>
+      </div>
+    </div>
+  </div>
 
   <div class="desktop" id="desktop" oncontextmenu="openContextMenu(event)">
     <div class="desktop-icons">
@@ -981,6 +1106,14 @@
       <div class="desk-icon" ondblclick="openApp('av')">
         <span class="emoji">🛡️</span>
         <span>Security Scan</span>
+      </div>
+      <div class="desk-icon" ondblclick="openApp('taskmgr')">
+        <span class="emoji">📊</span>
+        <span>Task Manager</span>
+      </div>
+      <div class="desk-icon" ondblclick="openApp('timer')">
+        <span class="emoji">⏱️</span>
+        <span>Clock & Timer</span>
       </div>
       <div class="desk-icon" ondblclick="startIdiotSim()">
         <span class="emoji">☻</span>
@@ -1033,7 +1166,7 @@
       </div>
     </div>
 
-    <div class="window" id="win-settings" data-app="settings" style="top:130px; left:280px;">
+    <div class="window" id="win-settings" data-app="settings" style="top:110px; left:260px; width:480px; height:380px;">
       <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
         <span>⚙️ Settings</span>
         <div class="win-controls">
@@ -1044,13 +1177,22 @@
       </div>
       <div class="win-body">
         <h3 style="margin-top:0;">Personalization</h3>
-        <p style="color:var(--muted);">Switch wallpaper accent theme or lock the desktop:</p>
+        <p style="color:var(--muted);">Switch wallpaper theme, set a custom user/desktop label, or lock PC:</p>
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
           <button class="sub-btn" onclick="setTheme('')">Default Aurora</button>
           <button class="sub-btn" onclick="setTheme('theme-sunset')">Sunset</button>
           <button class="sub-btn" onclick="setTheme('theme-emerald')">Emerald</button>
+          <button class="sub-btn" onclick="setTheme('theme-crimson')">Crimson</button>
         </div>
-        <button class="sub-btn" onclick="lockScreen()">Lock PC</button>
+        <div style="display:flex; gap:8px; margin-bottom:14px;">
+          <input type="text" class="text-field" id="customUserInput" placeholder="Custom username or title" style="flex:1;" />
+          <button class="sub-btn" onclick="applyCustomUser()">Save Name</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="sub-btn" onclick="lockScreen()">Lock PC</button>
+          <button class="sub-btn" onclick="triggerLowBatteryToast()">Trigger 1% Battery</button>
+          <button class="sub-btn" onclick="openRansomPuzzle()">Open Mock Locker</button>
+        </div>
       </div>
     </div>
 
@@ -1155,6 +1297,49 @@ Type 'help' for commands.
         <button class="sub-btn" onclick="runAvScan()">Start Scan</button>
       </div>
     </div>
+
+    <div class="window" id="win-taskmgr" data-app="taskmgr" style="top:115px; left:230px; width:500px; height:330px;">
+      <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
+        <span>📊 Task Manager (Simulated)</span>
+        <div class="win-controls">
+          <button class="win-btn" onclick="minimizeWin('win-taskmgr')">—</button>
+          <button class="win-btn" onclick="toggleMax('win-taskmgr')">☐</button>
+          <button class="win-btn close" onclick="closeWin('win-taskmgr')">✕</button>
+        </div>
+      </div>
+      <div class="win-body">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>Simulated Processes</strong>
+          <button class="sub-btn" onclick="refreshProcStats()">Refresh Usage</button>
+        </div>
+        <table class="proc-table">
+          <thead>
+            <tr><th>Process</th><th>CPU</th><th>Memory</th><th>Action</th></tr>
+          </thead>
+          <tbody id="procTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="window" id="win-timer" data-app="timer" style="top:145px; left:320px; width:360px; height:250px;">
+      <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
+        <span>⏱️ Clock & Timer</span>
+        <div class="win-controls">
+          <button class="win-btn" onclick="minimizeWin('win-timer')">—</button>
+          <button class="win-btn" onclick="toggleMax('win-timer')">☐</button>
+          <button class="win-btn close" onclick="closeWin('win-timer')">✕</button>
+        </div>
+      </div>
+      <div class="win-body">
+        <div style="font-size:34px; font-family:Consolas,monospace; margin-bottom:10px;" id="timerDisplay">00:10</div>
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <input type="number" class="text-field" id="timerSecondsInput" value="10" min="1" max="3600" style="width:90px;" />
+          <button class="sub-btn" onclick="startCountdown()">Start</button>
+          <button class="sub-btn" onclick="stopCountdown()">Reset</button>
+        </div>
+        <div id="timerStatus" style="font-size:12.5px; color:var(--accent);">Ready</div>
+      </div>
+    </div>
   </div>
 
   <div class="ctx-menu" id="ctxMenu">
@@ -1163,6 +1348,8 @@ Type 'help' for commands.
     <button class="ctx-item" onclick="ctxPersonalize()">🎨 Personalize</button>
     <div class="ctx-sep"></div>
     <button class="ctx-item" onclick="lockScreen()">🔒 Lock Screen</button>
+    <button class="ctx-item" onclick="triggerLowBatteryToast()">🔋 1% Battery Toast</button>
+    <button class="ctx-item" onclick="openRansomPuzzle()">🔒 Mock Locker Puzzle</button>
     <button class="ctx-item" onclick="startWindowsUpdateSim()">⬇️ Windows Update (Sim)</button>
     <button class="ctx-item" onclick="startZeroVirusSim()">0️⃣ 000 Virus (Sim)</button>
     <button class="ctx-item" onclick="triggerKeyboardError()">⌨️ No Keyboard (F1 Lock)</button>
@@ -1241,14 +1428,14 @@ Type 'help' for commands.
       <div class="app-tile" data-name="terminal shell command" onclick="launchFromStart('terminal')"><span class="ico">💻</span><span>Terminal</span></div>
       <div class="app-tile" data-name="paint draw canvas" onclick="launchFromStart('paint')"><span class="ico">🎨</span><span>Paint</span></div>
       <div class="app-tile" data-name="security antivirus scan" onclick="launchFromStart('av')"><span class="ico">🛡️</span><span>Security</span></div>
+      <div class="app-tile" data-name="task manager processes cpu" onclick="launchFromStart('taskmgr')"><span class="ico">📊</span><span>Task Mgr</span></div>
+      <div class="app-tile" data-name="clock timer countdown" onclick="launchFromStart('timer')"><span class="ico">⏱️</span><span>Timer</span></div>
       <div class="app-tile" data-name="idiot virus sim meme bsod" onclick="launchIdiotFromStart()"><span class="ico">☻</span><span>Idiot Sim</span></div>
-      <div class="app-tile" data-name="the average virus 100 tabs thermal 90d" onclick="launchAverageFromStart()"><span class="ico">🔥</span><span>Average Virus</span></div>
       <div class="app-tile" data-name="000 virus urnext run away road" onclick="launchZeroFromStart()"><span class="ico">0️⃣</span><span>000 Virus</span></div>
-      <div class="app-tile" data-name="windows update" onclick="launchUpdateFromStart()"><span class="ico">⬇️</span><span>Update Sim</span></div>
       <div class="app-tile" data-name="keyboard error no keyboard f1 bios" onclick="launchKeyboardErrorFromStart()"><span class="ico">⌨️</span><span>No Keyboard</span></div>
     </div>
     <div class="start-footer">
-      <span>👤 User</span>
+      <span id="startUserLabel">👤 User</span>
       <span style="cursor:pointer;" title="Lock" onclick="lockScreen()">🔒</span>
     </div>
   </div>
@@ -1263,10 +1450,10 @@ Type 'help' for commands.
       <button class="tb-btn" title="Terminal" onclick="openApp('terminal')">💻</button>
       <button class="tb-btn" title="Paint" onclick="openApp('paint')">🎨</button>
       <button class="tb-btn" title="Settings" onclick="openApp('settings')">⚙️</button>
+      <button class="tb-btn" title="Task Manager" onclick="openApp('taskmgr')">📊</button>
+      <button class="tb-btn" title="Clock & Timer" onclick="openApp('timer')">⏱️</button>
       <button class="tb-btn" title="YouAreAnIdiot (Simulation)" onclick="startIdiotSim()">☻</button>
-      <button class="tb-btn" title="The Average Virus (Simulation)" onclick="startAverageVirusSim()">🔥</button>
       <button class="tb-btn" title="000 Virus (Simulation)" onclick="startZeroVirusSim()">0️⃣</button>
-      <button class="tb-btn" title="Keyboard Not Found (F1 Lock)" onclick="triggerKeyboardError()">⌨️</button>
       <button class="brick-tb-btn" title="Simulate Brick / Recovery Screen" onclick="triggerBrickScreen()">Brick</button>
     </div>
     <div class="tray" id="clock" title="Click to Lock Screen" onclick="lockScreen()"></div>
@@ -1350,12 +1537,13 @@ Type 'help' for commands.
   </div>
 
   <div class="bsod-overlay" id="bsodOverlay">
-    <div class="bsod-face">:(</div>
-    <div class="bsod-text">
+    <div id="bsodQr" class="qr-box" style="display:none;">QR SIM</div>
+    <div class="bsod-face" id="bsodFace">:(</div>
+    <div class="bsod-text" id="bsodText">
       Your PC ran into a problem and needs to restart. We're just collecting some error info, and then we'll restart for you.
     </div>
     <div class="bsod-progress" id="bsodProgress">0% complete</div>
-    <div class="bsod-meta">
+    <div class="bsod-meta" id="bsodMeta">
       Simulation Only — Nothing was harmed.<br />
       Stop code: MEME_OVERFLOW_SIMULATION (0x0000ID10T)
     </div>
@@ -1378,6 +1566,9 @@ Type 'help' for commands.
     let simInterval = null;
     let avgInterval = null;
     let zeroTimers = [];
+    let countdownTimer = null;
+    let mashClicks = 0;
+    let customUser = "User";
 
     function systemBlocked() {
       return bricked || thermalShutdown || locked || updating || keyboardLocked || zeroRunning;
@@ -1394,6 +1585,119 @@ Type 'help' for commands.
     ["keydown", "keyup", "keypress", "mousedown", "mouseup", "click", "dblclick", "contextmenu", "wheel", "touchstart"].forEach(evt => {
       window.addEventListener(evt, swallowInput, { capture: true, passive: false });
     });
+
+    function applyCustomUser() {
+      const val = document.getElementById("customUserInput").value.trim();
+      customUser = val || "User";
+      document.getElementById("desktopBanner").textContent = `${customUser} — Windows 11 Mockup`;
+      document.getElementById("startUserLabel").textContent = `👤 ${customUser}`;
+    }
+
+    function triggerLowBatteryToast() {
+      if (keyboardLocked) return;
+      closeMenus();
+      document.getElementById("batteryToast").classList.add("active");
+    }
+
+    function plugInCharger() {
+      document.getElementById("batteryToast").classList.remove("active");
+    }
+
+    function openRansomPuzzle() {
+      if (systemBlocked()) return;
+      closeMenus();
+      mashClicks = 0;
+      document.getElementById("mashCount").textContent = "0";
+      document.getElementById("riddleInput").value = "";
+      document.getElementById("riddleMsg").textContent = "";
+      document.getElementById("ransomOverlay").classList.add("active");
+    }
+
+    function checkRiddle() {
+      const ans = document.getElementById("riddleInput").value.trim().toLowerCase();
+      if (ans === "keyboard") {
+        document.getElementById("ransomOverlay").classList.remove("active");
+      } else {
+        document.getElementById("riddleMsg").textContent = "Not quite — try 'keyboard' or mash 8 times.";
+      }
+    }
+
+    function mashDecrypt() {
+      mashClicks++;
+      document.getElementById("mashCount").textContent = String(mashClicks);
+      if (mashClicks >= 8) {
+        document.getElementById("ransomOverlay").classList.remove("active");
+      }
+    }
+
+    const fakeProcesses = [
+      { name: "explorer.exe", winId: "win-explorer" },
+      { name: "notepad.exe", winId: "win-notepad" },
+      { name: "calc.exe", winId: "win-calc" },
+      { name: "paint.exe", winId: "win-paint" },
+      { name: "timer.exe", winId: "win-timer" },
+      { name: "000_sim.exe", winId: null }
+    ];
+
+    function refreshProcStats() {
+      const tbody = document.getElementById("procTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+      fakeProcesses.forEach(p => {
+        const cpu = (Math.random() * 14 + 0.4).toFixed(1) + "%";
+        const mem = Math.floor(Math.random() * 110 + 18) + " MB";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${p.name}</td>
+          <td>${cpu}</td>
+          <td>${mem}</td>
+          <td><button type="button" class="sub-btn" onclick="endTask('${p.winId || ""}', '${p.name}')">End Task</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function endTask(winId, name) {
+      if (winId && document.getElementById(winId)) {
+        closeWin(winId);
+      } else if (name === "000_sim.exe") {
+        stopZeroVirusSim();
+      }
+      refreshProcStats();
+    }
+
+    function startCountdown() {
+      clearInterval(countdownTimer);
+      let rem = Math.max(1, Number(document.getElementById("timerSecondsInput").value) || 10);
+      const disp = document.getElementById("timerDisplay");
+      const status = document.getElementById("timerStatus");
+      status.textContent = "Running...";
+      const render = () => {
+        const mins = String(Math.floor(rem / 60)).padStart(2, "0");
+        const secs = String(rem % 60).padStart(2, "0");
+        disp.textContent = `${mins}:${secs}`;
+      };
+      render();
+      countdownTimer = setInterval(() => {
+        rem--;
+        if (rem <= 0) {
+          clearInterval(countdownTimer);
+          disp.textContent = "00:00";
+          status.textContent = "⏰ Time's up!";
+          return;
+        }
+        render();
+      }, 1000);
+    }
+
+    function stopCountdown() {
+      clearInterval(countdownTimer);
+      const sec = Math.max(1, Number(document.getElementById("timerSecondsInput").value) || 10);
+      const mins = String(Math.floor(sec / 60)).padStart(2, "0");
+      const secs = String(sec % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+      document.getElementById("timerStatus").textContent = "Reset";
+    }
 
     function launchKeyboardErrorFromStart() {
       closeMenus();
@@ -1416,7 +1720,7 @@ Type 'help' for commands.
       if (document.activeElement) document.activeElement.blur();
       document.querySelectorAll(".idiot-popup, .avg-popup").forEach(el => el.remove());
       document.querySelectorAll(".window").forEach(w => w.classList.remove("active", "maximized"));
-      document.querySelectorAll(".bsod-overlay, .thermal-overlay, .recovery-overlay, .lock-overlay, .update-overlay, .reboot-overlay, .zero-overlay").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".bsod-overlay, .thermal-overlay, .recovery-overlay, .lock-overlay, .update-overlay, .reboot-overlay, .zero-overlay, .ransom-overlay").forEach(el => el.classList.remove("active"));
       document.getElementById("kbdOverlay").classList.add("active");
     }
 
@@ -1535,7 +1839,6 @@ Type 'help' for commands.
         }, 160);
         zeroTimers.push(popIv);
 
-        // Transition into the Recovery screen once the 000 sequence finishes
         zeroTimers.push(setTimeout(() => {
           if (!zeroRunning) return;
           hideZeroOverlayOnly();
@@ -1555,6 +1858,7 @@ Type 'help' for commands.
       if (win) {
         focusWin(win);
         if (app === "terminal") setTimeout(() => document.getElementById("termInput").focus(), 30);
+        if (app === "taskmgr") refreshProcStats();
       }
     }
 
@@ -1566,7 +1870,9 @@ Type 'help' for commands.
       focusWin(win);
     }
 
-    function setTheme(cls) { document.body.className = cls; }
+    function setTheme(cls) {
+      document.body.className = cls ? cls : "";
+    }
 
     function lockScreen() {
       if (bricked || thermalShutdown || updating || keyboardLocked || zeroRunning) return;
@@ -1580,11 +1886,6 @@ Type 'help' for commands.
       if (keyboardLocked) return;
       locked = false;
       document.getElementById("lockOverlay").classList.remove("active");
-    }
-
-    function launchUpdateFromStart() {
-      closeMenus();
-      startWindowsUpdateSim();
     }
 
     function startWindowsUpdateSim() {
@@ -1619,8 +1920,8 @@ Type 'help' for commands.
       if (systemBlocked()) return;
       e.preventDefault();
       const menu = document.getElementById("ctxMenu");
-      const maxX = window.innerWidth - 225;
-      const maxY = window.innerHeight - 290;
+      const maxX = window.innerWidth - 235;
+      const maxY = window.innerHeight - 360;
       menu.style.left = `${Math.min(e.clientX, maxX)}px`;
       menu.style.top = `${Math.min(e.clientY, maxY)}px`;
       menu.classList.add("open");
@@ -1667,7 +1968,6 @@ Type 'help' for commands.
 
     function launchFromStart(app) { closeMenus(); openApp(app); }
     function launchIdiotFromStart() { closeMenus(); startIdiotSim(); }
-    function launchAverageFromStart() { closeMenus(); startAverageVirusSim(); }
 
     function filterApps() {
       const q = document.getElementById("startSearch").value.toLowerCase();
@@ -1763,12 +2063,14 @@ Type 'help' for commands.
       appendTerm(`PS C:\\Users\\User> ${raw}`);
       const cmd = raw.toLowerCase();
       if (!cmd) return;
-      if (cmd === "help") appendTerm("Commands: help, clear, neofetch, scan, update, lock, 000, keyboard, brick");
+      if (cmd === "help") appendTerm("Commands: help, clear, neofetch, scan, update, lock, battery, locker, 000, keyboard, brick");
       else if (cmd === "clear") document.getElementById("termOut").textContent = "";
-      else if (cmd === "neofetch") appendTerm("OS: Windows 11 Web Mockup (Simulated)\nShell: MockPS 7.4\nTheme: Fluent Mica/Acrylic");
+      else if (cmd === "neofetch") appendTerm(`OS: Windows 11 Web Mockup (${customUser})\nShell: MockPS 7.4\nTheme: Fluent Mica/Acrylic`);
       else if (cmd === "scan") { openApp("av"); runAvScan(); }
       else if (cmd === "update") startWindowsUpdateSim();
       else if (cmd === "lock") lockScreen();
+      else if (cmd === "battery") triggerLowBatteryToast();
+      else if (cmd === "locker") openRansomPuzzle();
       else if (cmd === "000") startZeroVirusSim();
       else if (cmd === "keyboard") triggerKeyboardError();
       else if (cmd === "brick") triggerBrickScreen();
@@ -1979,7 +2281,7 @@ Type 'help' for commands.
         if (count >= maxPopups) {
           clearInterval(simInterval);
           setTimeout(() => {
-            if (!bricked && !thermalShutdown && !keyboardLocked && !zeroRunning) triggerBSOD();
+            if (!bricked && !thermalShutdown && !keyboardLocked && !zeroRunning) triggerBSOD("win11");
           }, 650);
         }
       }
@@ -1988,11 +2290,36 @@ Type 'help' for commands.
       simInterval = setInterval(spawnPopup, 260);
     }
 
-    function triggerBSOD() {
+    function triggerBSOD(style = "win11") {
       if (bricked || thermalShutdown || keyboardLocked || zeroRunning) return;
       const bsod = document.getElementById("bsodOverlay");
       const progressEl = document.getElementById("bsodProgress");
-      bsod.classList.add("active");
+      const qrEl = document.getElementById("bsodQr");
+      const faceEl = document.getElementById("bsodFace");
+      const textEl = document.getElementById("bsodText");
+      const metaEl = document.getElementById("bsodMeta");
+
+      bsod.className = "bsod-overlay active";
+      qrEl.style.display = "none";
+      faceEl.style.display = "";
+      progressEl.style.display = "";
+
+      if (style === "win10") {
+        bsod.classList.add("style-win10");
+        qrEl.style.display = "grid";
+        textEl.textContent = "Your PC ran into a problem and needs to restart. We're just collecting some error info, and then we'll restart for you.";
+        metaEl.innerHTML = "For more information about this issue and possible fixes, visit https://www.windows.com/stopcode<br />Stop code: WIN10_SIM_FAULT (0x0000007E)";
+      } else if (style === "xp") {
+        bsod.classList.add("style-xp");
+        faceEl.style.display = "none";
+        progressEl.style.display = "none";
+        textEl.textContent = "A problem has been detected and Windows has been shut down to prevent damage to your computer.";
+        metaEl.innerHTML = "STOP: 0x0000008E (0xC0000005, 0x8054B2E1, 0xF7A4C82C, 0x00000000)<br />SIM_XP_STOP_SCREEN.SYS";
+      } else {
+        faceEl.textContent = ":(";
+        textEl.textContent = "Your PC ran into a problem and needs to restart. We're just collecting some error info, and then we'll restart for you.";
+        metaEl.innerHTML = "Simulation Only — Nothing was harmed.<br />Stop code: MEME_OVERFLOW_SIMULATION (0x0000ID10T)";
+      }
 
       let pct = 0;
       progressEl.textContent = "0% complete";
