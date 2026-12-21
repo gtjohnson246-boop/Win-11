@@ -240,6 +240,73 @@
       line-height: 1.6;
     }
 
+    /* Simulated Recovery / Bricked Screen */
+    .recovery-overlay {
+      position: fixed;
+      inset: 0;
+      background: #1756b8;
+      color: #ffffff;
+      z-index: 9998;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 64px 8vw;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    .recovery-overlay.active { display: flex; }
+
+    .recovery-title {
+      font-size: 42px;
+      font-weight: 300;
+      margin: 0 0 18px;
+    }
+
+    .recovery-lead {
+      font-size: 20px;
+      margin: 0 0 18px;
+    }
+
+    .recovery-desc {
+      font-size: 15px;
+      max-width: 760px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 22px;
+    }
+
+    .recovery-code {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 22px;
+    }
+
+    .recovery-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .recovery-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .restart-btn {
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1756b8;
+      background: #ffffff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .restart-btn:hover { background: #e8eef8; }
+
     /* Simulated Restart Screen */
     .reboot-overlay {
       position: fixed;
@@ -367,6 +434,7 @@
       left: 50%;
       transform: translateX(-50%);
       display: flex;
+      align-items: center;
       gap: 4px;
     }
 
@@ -383,6 +451,23 @@
       place-items: center;
     }
     .tb-btn:hover { background: var(--hover); }
+
+    .brick-tb-btn {
+      height: 32px;
+      padding: 0 12px;
+      margin-left: 6px;
+      border: 1px solid rgba(255, 110, 110, 0.45);
+      border-radius: 6px;
+      background: rgba(196, 43, 28, 0.28);
+      color: #ffd6d2;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .brick-tb-btn:hover {
+      background: rgba(196, 43, 28, 0.65);
+      color: #ffffff;
+    }
 
     .tray {
       margin-left: auto;
@@ -463,7 +548,7 @@
       </div>
       <div class="win-body">
         <h3 style="margin-top:0;">Personalization</h3>
-        <p style="color:var(--muted);">Windows 11 Web Mockup — Fluent acrylic surfaces, centered taskbar, draggable windows, and a harmless BSOD meme simulation.</p>
+        <p style="color:var(--muted);">Windows 11 Web Mockup — Fluent acrylic surfaces, centered taskbar, draggable windows, and simulated recovery/BSOD screens.</p>
       </div>
     </div>
   </div>
@@ -495,8 +580,33 @@
       <button class="tb-btn" title="Notepad" onclick="openApp('notepad')">📝</button>
       <button class="tb-btn" title="Settings" onclick="openApp('settings')">⚙️</button>
       <button class="tb-btn" title="YouAreAnIdiot (Simulation)" onclick="startIdiotSim()">☻</button>
+      <button class="brick-tb-btn" title="Simulate Brick / Recovery Screen" onclick="triggerBrickScreen()">Brick</button>
     </div>
     <div class="tray" id="clock"></div>
+  </div>
+
+  <!-- Simulated Recovery / Bricked Screen -->
+  <div class="recovery-overlay" id="recoveryOverlay">
+    <div>
+      <h1 class="recovery-title">Recovery</h1>
+      <div class="recovery-lead">Your PC couldn't start properly</div>
+      <div class="recovery-desc">
+        After multiple tries, the operating system on your PC failed to start, so it needs to be repaired. (Simulated Brick — use Restart below to recover.)
+      </div>
+      <div class="recovery-code">Error code: 0xc0000001</div>
+      <div class="recovery-desc">
+        You'll need to use recovery tools. If you don't have any installation media (like a disc or USB device), contact your PC administrator or PC/Device manufacturer.
+      </div>
+      <div class="recovery-options">
+        <div>Press Enter to restart</div>
+        <div>Press F1 to enter Recovery Environment (Simulated)</div>
+        <div>Press F8 for Startup Settings (Simulated)</div>
+        <div>Press Esc for UEFI Firmware Settings (Simulated)</div>
+      </div>
+      <div class="recovery-actions">
+        <button class="restart-btn" onclick="restartFromBrick()">Restart</button>
+      </div>
+    </div>
   </div>
 
   <!-- Simulated Blue Screen of Death -->
@@ -512,7 +622,7 @@
     </div>
   </div>
 
-  <!-- Simulated Reboot Screen -->
+  <!-- Simulated Restart Screen -->
   <div class="reboot-overlay" id="rebootOverlay">
     <div class="spinner"></div>
     <div>Restarting...</div>
@@ -521,6 +631,7 @@
   <script>
     let zIndexCounter = 10;
     let simRunning = false;
+    let bricked = false;
     let simInterval = null;
 
     function focusWin(win) {
@@ -529,6 +640,7 @@
     }
 
     function openApp(app) {
+      if (bricked) return;
       const win = document.getElementById(`win-${app}`);
       if (win) focusWin(win);
     }
@@ -548,6 +660,7 @@
     }
 
     function toggleStart() {
+      if (bricked) return;
       const menu = document.getElementById("startMenu");
       menu.classList.toggle("open");
       if (menu.classList.contains("open")) {
@@ -556,6 +669,7 @@
     }
 
     function openStartSearch() {
+      if (bricked) return;
       const menu = document.getElementById("startMenu");
       menu.classList.add("open");
       document.getElementById("startSearch").focus();
@@ -583,7 +697,7 @@
     let dragTarget = null, offsetX = 0, offsetY = 0;
 
     function startDrag(e, win) {
-      if (e.target.closest(".win-controls") || win.classList.contains("maximized")) return;
+      if (bricked || e.target.closest(".win-controls") || win.classList.contains("maximized")) return;
       focusWin(win);
       dragTarget = win;
       const rect = win.getBoundingClientRect();
@@ -609,9 +723,40 @@
       }
     });
 
+    // Simulated Brick / Recovery Screen
+    function triggerBrickScreen() {
+      clearInterval(simInterval);
+      simRunning = false;
+      bricked = true;
+      document.getElementById("startMenu").classList.remove("open");
+      document.querySelectorAll(".idiot-popup").forEach(el => el.remove());
+      document.querySelectorAll(".window").forEach(w => w.classList.remove("active", "maximized"));
+      document.getElementById("bsodOverlay").classList.remove("active");
+      document.getElementById("recoveryOverlay").classList.add("active");
+    }
+
+    function restartFromBrick() {
+      if (!bricked) return;
+      document.getElementById("recoveryOverlay").classList.remove("active");
+      const reboot = document.getElementById("rebootOverlay");
+      reboot.classList.add("active");
+
+      setTimeout(() => {
+        reboot.classList.remove("active");
+        bricked = false;
+      }, 2000);
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (bricked && e.key === "Enter") {
+        e.preventDefault();
+        restartFromBrick();
+      }
+    });
+
     // Simulated "You Are An Idiot" popup spam -> BSOD -> Reboot
     function startIdiotSim() {
-      if (simRunning) return;
+      if (simRunning || bricked) return;
       simRunning = true;
       document.getElementById("startMenu").classList.remove("open");
 
@@ -620,6 +765,7 @@
       const maxPopups = 10;
 
       function spawnPopup() {
+        if (bricked) return;
         const pop = document.createElement("div");
         pop.className = "idiot-popup";
         const maxLeft = Math.max(20, desktop.clientWidth - 300);
@@ -642,7 +788,9 @@
 
         if (count >= maxPopups) {
           clearInterval(simInterval);
-          setTimeout(triggerBSOD, 650);
+          setTimeout(() => {
+            if (!bricked) triggerBSOD();
+          }, 650);
         }
       }
 
@@ -651,6 +799,7 @@
     }
 
     function triggerBSOD() {
+      if (bricked) return;
       const bsod = document.getElementById("bsodOverlay");
       const progressEl = document.getElementById("bsodProgress");
       bsod.classList.add("active");
@@ -659,6 +808,10 @@
       progressEl.textContent = "0% complete";
 
       const timer = setInterval(() => {
+        if (bricked) {
+          clearInterval(timer);
+          return;
+        }
         pct += 10;
         if (pct >= 100) {
           pct = 100;
@@ -675,7 +828,6 @@
       const bsod = document.getElementById("bsodOverlay");
       const reboot = document.getElementById("rebootOverlay");
 
-      // Clear popups and reset open windows
       document.querySelectorAll(".idiot-popup").forEach(el => el.remove());
       document.querySelectorAll(".window").forEach(w => w.classList.remove("active", "maximized"));
 
