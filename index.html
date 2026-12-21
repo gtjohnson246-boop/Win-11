@@ -36,6 +36,7 @@
       width: 100%;
       height: calc(100vh - 48px);
       padding: 14px;
+      overflow: hidden;
     }
 
     .desktop-icons {
@@ -148,6 +149,124 @@
       background: var(--hover);
       border-color: var(--border);
     }
+
+    /* Simulated Virus Popups */
+    .idiot-popup {
+      position: absolute;
+      width: 280px;
+      height: 185px;
+      border: 2px solid #000;
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 999;
+      animation: flashColors 0.35s steps(2, start) infinite;
+    }
+
+    @keyframes flashColors {
+      0% { background: #ffffff; color: #000000; }
+      50% { background: #000000; color: #ffffff; }
+    }
+
+    .idiot-titlebar {
+      height: 26px;
+      background: #2b2b2b;
+      color: #fff;
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+    }
+
+    .idiot-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 19px;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .idiot-smileys {
+      font-size: 26px;
+      letter-spacing: 6px;
+    }
+
+    /* Simulated BSOD */
+    .bsod-overlay {
+      position: fixed;
+      inset: 0;
+      background: #0078d7;
+      color: #fff;
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10vw;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    .bsod-overlay.active { display: flex; }
+
+    .bsod-face {
+      font-size: 96px;
+      font-weight: 300;
+      margin-bottom: 20px;
+      line-height: 1;
+    }
+
+    .bsod-text {
+      font-size: 24px;
+      max-width: 720px;
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+
+    .bsod-progress {
+      font-size: 22px;
+      margin-bottom: 28px;
+    }
+
+    .bsod-meta {
+      font-size: 14px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    /* Simulated Restart Screen */
+    .reboot-overlay {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      color: #fff;
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-size: 18px;
+    }
+
+    .reboot-overlay.active { display: flex; }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Start Menu */
     .start-menu {
@@ -291,6 +410,10 @@
         <span class="emoji">⚙️</span>
         <span>Settings</span>
       </div>
+      <div class="desk-icon" ondblclick="startIdiotSim()">
+        <span class="emoji">☻</span>
+        <span>YouAreAnIdiot (Sim)</span>
+      </div>
     </div>
 
     <!-- File Explorer -->
@@ -340,7 +463,7 @@
       </div>
       <div class="win-body">
         <h3 style="margin-top:0;">Personalization</h3>
-        <p style="color:var(--muted);">Windows 11 Web Mockup — Fluent acrylic surfaces, centered taskbar, and draggable windows.</p>
+        <p style="color:var(--muted);">Windows 11 Web Mockup — Fluent acrylic surfaces, centered taskbar, draggable windows, and a harmless BSOD meme simulation.</p>
       </div>
     </div>
   </div>
@@ -355,7 +478,7 @@
       <div class="app-tile" data-name="settings config" onclick="launchFromStart('settings')"><span class="ico">⚙️</span><span>Settings</span></div>
       <div class="app-tile" data-name="edge browser web" onclick="launchFromStart('explorer')"><span class="ico">🌐</span><span>Browser</span></div>
       <div class="app-tile" data-name="photos images" onclick="launchFromStart('explorer')"><span class="ico">🖼️</span><span>Photos</span></div>
-      <div class="app-tile" data-name="terminal command" onclick="launchFromStart('notepad')"><span class="ico">⌨️</span><span>Terminal</span></div>
+      <div class="app-tile" data-name="idiot virus sim meme bsod" onclick="launchIdiotFromStart()"><span class="ico">☻</span><span>Idiot Sim</span></div>
     </div>
     <div class="start-footer">
       <span>👤 User</span>
@@ -371,12 +494,34 @@
       <button class="tb-btn" title="File Explorer" onclick="openApp('explorer')">📁</button>
       <button class="tb-btn" title="Notepad" onclick="openApp('notepad')">📝</button>
       <button class="tb-btn" title="Settings" onclick="openApp('settings')">⚙️</button>
+      <button class="tb-btn" title="YouAreAnIdiot (Simulation)" onclick="startIdiotSim()">☻</button>
     </div>
     <div class="tray" id="clock"></div>
   </div>
 
+  <!-- Simulated Blue Screen of Death -->
+  <div class="bsod-overlay" id="bsodOverlay">
+    <div class="bsod-face">:(</div>
+    <div class="bsod-text">
+      Your PC ran into a problem and needs to restart. We're just collecting some error info, and then we'll restart for you.
+    </div>
+    <div class="bsod-progress" id="bsodProgress">0% complete</div>
+    <div class="bsod-meta">
+      Simulation Only — Nothing was harmed.<br />
+      Stop code: MEME_OVERFLOW_SIMULATION (0x0000ID10T)
+    </div>
+  </div>
+
+  <!-- Simulated Reboot Screen -->
+  <div class="reboot-overlay" id="rebootOverlay">
+    <div class="spinner"></div>
+    <div>Restarting...</div>
+  </div>
+
   <script>
     let zIndexCounter = 10;
+    let simRunning = false;
+    let simInterval = null;
 
     function focusWin(win) {
       win.classList.add("active");
@@ -413,13 +558,17 @@
     function openStartSearch() {
       const menu = document.getElementById("startMenu");
       menu.classList.add("open");
-      const input = document.getElementById("startSearch");
-      input.focus();
+      document.getElementById("startSearch").focus();
     }
 
     function launchFromStart(app) {
       openApp(app);
       document.getElementById("startMenu").classList.remove("open");
+    }
+
+    function launchIdiotFromStart() {
+      document.getElementById("startMenu").classList.remove("open");
+      startIdiotSim();
     }
 
     function filterApps() {
@@ -459,6 +608,85 @@
         menu.classList.remove("open");
       }
     });
+
+    // Simulated "You Are An Idiot" popup spam -> BSOD -> Reboot
+    function startIdiotSim() {
+      if (simRunning) return;
+      simRunning = true;
+      document.getElementById("startMenu").classList.remove("open");
+
+      const desktop = document.getElementById("desktop");
+      let count = 0;
+      const maxPopups = 10;
+
+      function spawnPopup() {
+        const pop = document.createElement("div");
+        pop.className = "idiot-popup";
+        const maxLeft = Math.max(20, desktop.clientWidth - 300);
+        const maxTop = Math.max(20, desktop.clientHeight - 205);
+        pop.style.left = `${Math.floor(Math.random() * maxLeft)}px`;
+        pop.style.top = `${Math.floor(Math.random() * maxTop)}px`;
+        pop.style.zIndex = 500 + count;
+        pop.innerHTML = `
+          <div class="idiot-titlebar">
+            <span>YouAreAnIdiot (Sim ${count + 1}/${maxPopups})</span>
+            <span>✕</span>
+          </div>
+          <div class="idiot-body">
+            <div>You are an idiot!</div>
+            <div class="idiot-smileys">☻ ☻ ☻</div>
+          </div>
+        `;
+        desktop.appendChild(pop);
+        count++;
+
+        if (count >= maxPopups) {
+          clearInterval(simInterval);
+          setTimeout(triggerBSOD, 650);
+        }
+      }
+
+      spawnPopup();
+      simInterval = setInterval(spawnPopup, 260);
+    }
+
+    function triggerBSOD() {
+      const bsod = document.getElementById("bsodOverlay");
+      const progressEl = document.getElementById("bsodProgress");
+      bsod.classList.add("active");
+
+      let pct = 0;
+      progressEl.textContent = "0% complete";
+
+      const timer = setInterval(() => {
+        pct += 10;
+        if (pct >= 100) {
+          pct = 100;
+          progressEl.textContent = "100% complete";
+          clearInterval(timer);
+          setTimeout(triggerReboot, 500);
+        } else {
+          progressEl.textContent = `${pct}% complete`;
+        }
+      }, 280);
+    }
+
+    function triggerReboot() {
+      const bsod = document.getElementById("bsodOverlay");
+      const reboot = document.getElementById("rebootOverlay");
+
+      // Clear popups and reset open windows
+      document.querySelectorAll(".idiot-popup").forEach(el => el.remove());
+      document.querySelectorAll(".window").forEach(w => w.classList.remove("active", "maximized"));
+
+      bsod.classList.remove("active");
+      reboot.classList.add("active");
+
+      setTimeout(() => {
+        reboot.classList.remove("active");
+        simRunning = false;
+      }, 2000);
+    }
 
     // Clock
     function updateClock() {
