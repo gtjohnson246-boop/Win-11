@@ -46,7 +46,6 @@
         #071916;
     }
 
-    /* Snap Preview Ghost */
     .snap-preview {
       position: fixed;
       top: 6px;
@@ -61,7 +60,6 @@
     .snap-preview.left { display: block; left: 6px; width: calc(50% - 10px); }
     .snap-preview.right { display: block; left: calc(50% + 4px); width: calc(50% - 10px); }
 
-    /* Desktop Icons */
     .desktop {
       position: relative;
       width: 100%;
@@ -97,7 +95,6 @@
     .desk-icon:hover { background: var(--hover); }
     .desk-icon span.emoji { font-size: 24px; }
 
-    /* Windows */
     .window {
       position: absolute;
       top: 70px;
@@ -190,7 +187,6 @@
       border-color: var(--border);
     }
 
-    /* Calculator */
     .calc-wrap { display: flex; flex-direction: column; gap: 10px; height: 100%; }
     .calc-display {
       background: rgba(0, 0, 0, 0.35);
@@ -221,7 +217,6 @@
     .calc-btn.eq { background: #0078d7; border-color: #3a9cf0; }
     .calc-btn.eq:hover { background: #1988e6; }
 
-    /* Terminal */
     .term-wrap {
       display: flex;
       flex-direction: column;
@@ -250,7 +245,6 @@
       font-size: 13px;
     }
 
-    /* Paint */
     .paint-wrap { display: flex; flex-direction: column; height: 100%; gap: 8px; }
     .paint-bar {
       display: flex;
@@ -274,7 +268,6 @@
       cursor: crosshair;
     }
 
-    /* Antivirus Scan */
     .scan-bar-bg {
       width: 100%;
       height: 14px;
@@ -290,7 +283,6 @@
       transition: width 0.15s linear;
     }
 
-    /* Context Menu */
     .ctx-menu {
       position: fixed;
       width: 215px;
@@ -320,7 +312,6 @@
     .ctx-item:hover { background: var(--hover); }
     .ctx-sep { height: 1px; background: var(--border); margin: 4px 0; }
 
-    /* Lock Screen */
     .lock-overlay {
       position: fixed;
       inset: 0;
@@ -351,7 +342,6 @@
     }
     .unlock-btn:hover { background: rgba(255, 255, 255, 0.25); }
 
-    /* Fake Windows Update Screen */
     .update-overlay {
       position: fixed;
       inset: 0;
@@ -368,7 +358,6 @@
     }
     .update-overlay.active { display: flex; }
 
-    /* Simulated 000 Virus Overlay (Green 000 -> Flashing Roads -> URNEXT Login -> URNEXT.txt Grid + Run Away Popups) */
     .zero-overlay {
       position: fixed;
       inset: 0;
@@ -376,15 +365,18 @@
       display: none;
       flex-direction: column;
       overflow: hidden;
+      background: #0a0f1d;
       font-family: "Segoe UI", system-ui, sans-serif;
     }
     .zero-overlay.active { display: flex; }
 
     .zero-green-stage {
       flex: 1;
+      display: none;
       background: #23e623;
       padding: 18px 24px;
     }
+    .zero-green-stage.active { display: block; }
     .zero-text {
       color: #1548b8;
       font-size: 64px;
@@ -417,36 +409,18 @@
       0% { filter: hue-rotate(0deg) contrast(1.1); }
       50% { filter: hue-rotate(110deg) saturate(2.2) contrast(1.35); }
     }
-    .road-sky {
-      flex: 1;
-      background: linear-gradient(180deg, #6fa86f 0%, #c8e6c9 100%);
-    }
-    .road-asphalt {
-      flex: 1.25;
-      background: #3a3d40;
-      position: relative;
-      overflow: hidden;
-    }
+    .road-sky { flex: 1; background: linear-gradient(180deg, #6fa86f 0%, #c8e6c9 100%); }
+    .road-asphalt { flex: 1.25; background: #3a3d40; position: relative; overflow: hidden; }
     .road-lane {
       position: absolute;
       top: 0;
       left: 50%;
       width: 8px;
       height: 100%;
-      background: repeating-linear-gradient(
-        to bottom,
-        #e5e7eb 0 28px,
-        transparent 28px 54px
-      );
+      background: repeating-linear-gradient(to bottom, #e5e7eb 0 28px, transparent 28px 54px);
       transform: translateX(-50%);
     }
-    .road-edge-l, .road-edge-r {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 6px;
-      background: #d1d5db;
-    }
+    .road-edge-l, .road-edge-r { position: absolute; top: 0; bottom: 0; width: 6px; background: #d1d5db; }
     .road-edge-l { left: 26%; transform: skewX(-28deg); }
     .road-edge-r { right: 26%; transform: skewX(28deg); }
 
@@ -566,17 +540,16 @@
       top: 12px;
       right: 14px;
       z-index: 10020;
-      padding: 6px 12px;
+      padding: 7px 14px;
       font-size: 12px;
-      font-weight: 600;
-      background: rgba(15, 23, 42, 0.85);
+      font-weight: 700;
+      background: #1e293b;
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.6);
       border-radius: 5px;
       cursor: pointer;
     }
 
-    /* Simulated Keyboard Not Found (F1) Screen — total soft-lock */
     .kbd-overlay {
       position: fixed;
       inset: 0;
@@ -609,7 +582,6 @@
       50%, 100% { opacity: 0; }
     }
 
-    /* Simulated Virus Popups (YouAreAnIdiot) */
     .idiot-popup {
       position: absolute;
       width: 280px;
@@ -623,12 +595,10 @@
       z-index: 999;
       animation: flashColors 0.35s steps(2, start) infinite;
     }
-
     @keyframes flashColors {
       0% { background: #ffffff; color: #000000; }
       50% { background: #000000; color: #ffffff; }
     }
-
     .idiot-titlebar {
       height: 26px;
       background: #2b2b2b;
@@ -639,7 +609,6 @@
       justify-content: space-between;
       padding: 0 8px;
     }
-
     .idiot-body {
       flex: 1;
       display: flex;
@@ -652,10 +621,8 @@
       text-align: center;
       padding: 10px;
     }
-
     .idiot-smileys { font-size: 26px; letter-spacing: 6px; }
 
-    /* Simulated "The Average Virus" Popups (100 tabs) */
     .avg-popup {
       position: absolute;
       width: 230px;
@@ -669,7 +636,6 @@
       flex-direction: column;
       overflow: hidden;
     }
-
     .avg-titlebar {
       height: 24px;
       background: #1f1f1f;
@@ -680,7 +646,6 @@
       justify-content: space-between;
       padding: 0 8px;
     }
-
     .avg-body {
       flex: 1;
       display: flex;
@@ -694,7 +659,6 @@
       font-weight: 600;
     }
 
-    /* Simulated Thermal Shutdown (90D) Screen */
     .thermal-overlay {
       position: fixed;
       inset: 0;
@@ -707,25 +671,10 @@
       padding: 48px 8vw;
       font-family: Consolas, "Lucida Console", "Courier New", monospace;
     }
-
     .thermal-overlay.active { display: flex; }
-
-    .thermal-heading {
-      font-size: 24px;
-      font-weight: 700;
-      margin: 0 0 28px;
-      color: #ffffff;
-    }
-
-    .thermal-line {
-      font-size: 18px;
-      line-height: 1.5;
-      max-width: 900px;
-      margin: 0 0 24px;
-    }
-
+    .thermal-heading { font-size: 24px; font-weight: 700; margin: 0 0 28px; color: #ffffff; }
+    .thermal-line { font-size: 18px; line-height: 1.5; max-width: 900px; margin: 0 0 24px; }
     .thermal-url { color: #4db8ff; }
-
     .thermal-btn {
       align-self: flex-start;
       margin-top: 12px;
@@ -740,7 +689,6 @@
       font-weight: 700;
     }
 
-    /* Simulated BSOD */
     .bsod-overlay {
       position: fixed;
       inset: 0;
@@ -753,14 +701,12 @@
       padding: 10vw;
       font-family: "Segoe UI", system-ui, sans-serif;
     }
-
     .bsod-overlay.active { display: flex; }
     .bsod-face { font-size: 96px; font-weight: 300; margin-bottom: 20px; line-height: 1; }
     .bsod-text { font-size: 24px; max-width: 720px; line-height: 1.4; margin-bottom: 24px; }
     .bsod-progress { font-size: 22px; margin-bottom: 28px; }
     .bsod-meta { font-size: 14px; opacity: 0.9; line-height: 1.6; }
 
-    /* Simulated Recovery / Bricked Screen */
     .recovery-overlay {
       position: fixed;
       inset: 0;
@@ -774,7 +720,6 @@
       font-family: "Segoe UI", system-ui, sans-serif;
       overflow-y: auto;
     }
-
     .recovery-overlay.active { display: flex; }
     .recovery-title { font-size: 42px; font-weight: 300; margin: 0 0 16px; }
     .recovery-lead { font-size: 20px; margin: 0 0 16px; }
@@ -794,9 +739,7 @@
       text-align: left;
     }
     .key-opt-btn:hover { background: rgba(255, 255, 255, 0.2); }
-
     .recovery-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-
     .restart-btn {
       padding: 10px 22px;
       font-size: 14px;
@@ -820,7 +763,6 @@
     .sub-screen.active { display: block; }
     .sub-screen h2 { margin: 0 0 10px; font-size: 20px; font-weight: 500; }
     .sub-btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-
     .sub-btn {
       padding: 8px 14px;
       font-size: 13.5px;
@@ -842,7 +784,6 @@
       margin-top: 10px;
     }
 
-    /* Simulated Restart Screen */
     .reboot-overlay {
       position: fixed;
       inset: 0;
@@ -868,7 +809,6 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Start Menu */
     .start-menu {
       position: fixed;
       bottom: 58px;
@@ -944,7 +884,6 @@
       color: var(--muted);
     }
 
-    /* Taskbar */
     .taskbar {
       position: fixed;
       bottom: 0;
@@ -1061,7 +1000,6 @@
       </div>
     </div>
 
-    <!-- File Explorer -->
     <div class="window" id="win-explorer" data-app="explorer">
       <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
         <span>📁 File Explorer — This PC</span>
@@ -1081,7 +1019,6 @@
       </div>
     </div>
 
-    <!-- Notepad -->
     <div class="window" id="win-notepad" data-app="notepad" style="top:100px; left:220px;">
       <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
         <span>📝 Untitled - Notepad</span>
@@ -1096,7 +1033,6 @@
       </div>
     </div>
 
-    <!-- Settings -->
     <div class="window" id="win-settings" data-app="settings" style="top:130px; left:280px;">
       <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
         <span>⚙️ Settings</span>
@@ -1118,7 +1054,6 @@
       </div>
     </div>
 
-    <!-- Calculator -->
     <div class="window" id="win-calc" data-app="calc" style="top:90px; left:340px; width:300px; height:390px;">
       <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
         <span>🧮 Calculator</span>
@@ -1156,7 +1091,6 @@
       </div>
     </div>
 
-    <!-- Terminal -->
     <div class="window" id="win-terminal" data-app="terminal" style="top:120px; left:210px; width:560px; height:340px;">
       <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
         <span>💻 Terminal (Simulated)</span>
@@ -1179,7 +1113,6 @@ Type 'help' for commands.
       </div>
     </div>
 
-    <!-- Paint -->
     <div class="window" id="win-paint" data-app="paint" style="top:85px; left:250px; width:560px; height:420px;">
       <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
         <span>🎨 Paint</span>
@@ -1206,7 +1139,6 @@ Type 'help' for commands.
       </div>
     </div>
 
-    <!-- Fake Antivirus Scan -->
     <div class="window" id="win-av" data-app="av" style="top:150px; left:300px; width:440px; height:250px;">
       <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
         <span>🛡️ Windows Security (Simulated)</span>
@@ -1225,7 +1157,6 @@ Type 'help' for commands.
     </div>
   </div>
 
-  <!-- Right-Click Desktop Context Menu -->
   <div class="ctx-menu" id="ctxMenu">
     <button class="ctx-item" onclick="ctxRefresh()">🔄 Refresh</button>
     <button class="ctx-item" onclick="ctxNewNote()">📝 New Note</button>
@@ -1238,11 +1169,10 @@ Type 'help' for commands.
     <button class="ctx-item" onclick="triggerBrickScreen()">🧱 Brick (Recovery)</button>
   </div>
 
-  <!-- Simulated 000 Virus Screen (Video Sequence) -->
   <div class="zero-overlay" id="zeroOverlay">
-    <button class="zero-exit-btn" onclick="stopZeroVirusSim()">Exit Sim</button>
+    <button type="button" class="zero-exit-btn" id="zeroExitBtn" onclick="stopZeroVirusSim()">Exit Sim</button>
 
-    <div class="zero-green-stage" id="zeroGreenStage">
+    <div class="zero-green-stage active" id="zeroGreenStage">
       <div class="zero-text">000</div>
     </div>
 
@@ -1277,7 +1207,6 @@ Type 'help' for commands.
     </div>
   </div>
 
-  <!-- Simulated Keyboard Not Found (F1) — complete simulation lock -->
   <div class="kbd-overlay" id="kbdOverlay" aria-live="assertive">
     <div class="kbd-header">American Megatrends (Simulated BIOS POST)</div>
     <div>CPU: Simulated Multi-Core Processor</div>
@@ -1287,7 +1216,6 @@ Type 'help' for commands.
     <div>Press F1 to continue<span class="kbd-cursor"></span></div>
   </div>
 
-  <!-- Lock Screen -->
   <div class="lock-overlay" id="lockOverlay">
     <div>
       <div class="lock-time" id="lockTime"></div>
@@ -1296,14 +1224,12 @@ Type 'help' for commands.
     <button class="unlock-btn" onclick="unlockScreen()">Click or press Enter to sign in</button>
   </div>
 
-  <!-- Fake Windows Update Screen -->
   <div class="update-overlay" id="updateOverlay">
     <div class="spinner"></div>
     <div style="font-size:22px; font-weight:500;" id="updateText">Working on updates 0%</div>
     <div style="font-size:14px; color:#b8c7e0;">Simulated Update — Don't turn off your PC</div>
   </div>
 
-  <!-- Start Menu -->
   <div class="start-menu" id="startMenu">
     <input class="start-search" id="startSearch" type="text" placeholder="Search for apps, settings, and documents" oninput="filterApps()" />
     <div class="pinned-title">Pinned</div>
@@ -1327,7 +1253,6 @@ Type 'help' for commands.
     </div>
   </div>
 
-  <!-- Taskbar -->
   <div class="taskbar">
     <div class="taskbar-center">
       <button class="tb-btn" title="Start" onclick="toggleStart()">⊞</button>
@@ -1347,7 +1272,6 @@ Type 'help' for commands.
     <div class="tray" id="clock" title="Click to Lock Screen" onclick="lockScreen()"></div>
   </div>
 
-  <!-- Simulated Thermal Shutdown (90D) Screen -->
   <div class="thermal-overlay" id="thermalOverlay">
     <div class="thermal-heading">Thermal shutdown occurred</div>
     <p class="thermal-line">
@@ -1364,7 +1288,6 @@ Type 'help' for commands.
     <button class="thermal-btn" onclick="restartFromThermal()">Continue Startup (Enter)</button>
   </div>
 
-  <!-- Simulated Recovery / Bricked Screen -->
   <div class="recovery-overlay" id="recoveryOverlay">
     <div id="recoveryMainView">
       <h1 class="recovery-title">Recovery</h1>
@@ -1426,7 +1349,6 @@ Type 'help' for commands.
     </div>
   </div>
 
-  <!-- Simulated Blue Screen of Death -->
   <div class="bsod-overlay" id="bsodOverlay">
     <div class="bsod-face">:(</div>
     <div class="bsod-text">
@@ -1439,7 +1361,6 @@ Type 'help' for commands.
     </div>
   </div>
 
-  <!-- Simulated Restart Screen -->
   <div class="reboot-overlay" id="rebootOverlay">
     <div class="spinner"></div>
     <div>Restarting...</div>
@@ -1462,7 +1383,6 @@ Type 'help' for commands.
       return bricked || thermalShutdown || locked || updating || keyboardLocked || zeroRunning;
     }
 
-    // Intercept EVERY input event when Keyboard Not Found (F1) is active
     function swallowInput(e) {
       if (!keyboardLocked) return;
       e.preventDefault();
@@ -1500,7 +1420,6 @@ Type 'help' for commands.
       document.getElementById("kbdOverlay").classList.add("active");
     }
 
-    // Simulated 000 Virus (Video sequence: 000 green -> road flash -> Restarting -> URNEXT login -> URNEXT.txt grid + "run away" popups)
     function clearZeroTimers() {
       zeroTimers.forEach(id => {
         clearTimeout(id);
@@ -1511,15 +1430,10 @@ Type 'help' for commands.
 
     function setZeroStage(stageId) {
       ["zeroGreenStage", "zeroRoadStage", "zeroRestartStage", "zeroLoginStage", "zeroFilesStage"].forEach(id => {
-        document.getElementById(id).style.display = "none";
         document.getElementById(id).classList.remove("active");
       });
       const el = document.getElementById(stageId);
-      if (stageId === "zeroGreenStage") {
-        el.style.display = "block";
-      } else {
-        el.classList.add("active");
-      }
+      if (el) el.classList.add("active");
     }
 
     function launchZeroFromStart() {
@@ -1529,12 +1443,22 @@ Type 'help' for commands.
 
     function stopZeroVirusSim() {
       clearZeroTimers();
-      document.getElementById("zeroOverlay").classList.remove("active");
-      document.getElementById("urnextGrid").innerHTML = "";
-      document.getElementById("runawayContainer").innerHTML = "";
       zeroRunning = false;
       simRunning = false;
+      const overlay = document.getElementById("zeroOverlay");
+      if (overlay) {
+        overlay.classList.remove("active");
+        overlay.style.display = "none";
+      }
+      document.getElementById("urnextGrid").innerHTML = "";
+      document.getElementById("runawayContainer").innerHTML = "";
+      setZeroStage("zeroGreenStage");
     }
+
+    document.getElementById("zeroExitBtn").addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+      stopZeroVirusSim();
+    });
 
     function startZeroVirusSim() {
       if (simRunning || systemBlocked()) return;
@@ -1547,28 +1471,27 @@ Type 'help' for commands.
       clearZeroTimers();
       document.getElementById("urnextGrid").innerHTML = "";
       document.getElementById("runawayContainer").innerHTML = "";
-      document.getElementById("zeroOverlay").classList.add("active");
+
+      const overlay = document.getElementById("zeroOverlay");
+      overlay.style.display = "";
+      overlay.classList.add("active");
       setZeroStage("zeroGreenStage");
 
-      // Step 2: Flashing road images
       zeroTimers.push(setTimeout(() => {
         if (!zeroRunning) return;
         setZeroStage("zeroRoadStage");
       }, 1500));
 
-      // Step 3: "Restarting"
       zeroTimers.push(setTimeout(() => {
         if (!zeroRunning) return;
         setZeroStage("zeroRestartStage");
       }, 3300));
 
-      // Step 4: "URNEXT" login screen
       zeroTimers.push(setTimeout(() => {
         if (!zeroRunning) return;
         setZeroStage("zeroLoginStage");
       }, 4800));
 
-      // Step 5: Desktop full of URNEXT.txt files + cascading "run away" popups
       zeroTimers.push(setTimeout(() => {
         if (!zeroRunning) return;
         setZeroStage("zeroFilesStage");
@@ -1600,7 +1523,7 @@ Type 'help' for commands.
             </div>
             <div class="runaway-body">
               <div>run away</div>
-              <button class="runaway-ok" onclick="this.closest('.runaway-popup').remove()">OK</button>
+              <button type="button" class="runaway-ok" onclick="this.closest('.runaway-popup').remove()">OK</button>
             </div>
           `;
           container.appendChild(pop);
@@ -1624,25 +1547,16 @@ Type 'help' for commands.
       }
     }
 
-    function closeWin(id) {
-      document.getElementById(id).classList.remove("active", "maximized");
-    }
-
-    function minimizeWin(id) {
-      document.getElementById(id).classList.remove("active");
-    }
-
+    function closeWin(id) { document.getElementById(id).classList.remove("active", "maximized"); }
+    function minimizeWin(id) { document.getElementById(id).classList.remove("active"); }
     function toggleMax(id) {
       const win = document.getElementById(id);
       win.classList.toggle("maximized");
       focusWin(win);
     }
 
-    function setTheme(cls) {
-      document.body.className = cls;
-    }
+    function setTheme(cls) { document.body.className = cls; }
 
-    // Lock Screen & Windows Update
     function lockScreen() {
       if (bricked || thermalShutdown || updating || keyboardLocked || zeroRunning) return;
       locked = true;
@@ -1673,10 +1587,7 @@ Type 'help' for commands.
       label.textContent = "Working on updates 0%";
 
       const iv = setInterval(() => {
-        if (keyboardLocked) {
-          clearInterval(iv);
-          return;
-        }
+        if (keyboardLocked) { clearInterval(iv); return; }
         pct += 17;
         if (pct >= 100) {
           clearInterval(iv);
@@ -1693,7 +1604,6 @@ Type 'help' for commands.
       }, 320);
     }
 
-    // Context Menu
     function openContextMenu(e) {
       if (systemBlocked()) return;
       e.preventDefault();
@@ -1728,15 +1638,12 @@ Type 'help' for commands.
       openApp("settings");
     }
 
-    // Start Menu
     function toggleStart() {
       if (systemBlocked()) return;
       document.getElementById("ctxMenu").classList.remove("open");
       const menu = document.getElementById("startMenu");
       menu.classList.toggle("open");
-      if (menu.classList.contains("open")) {
-        document.getElementById("startSearch").focus();
-      }
+      if (menu.classList.contains("open")) document.getElementById("startSearch").focus();
     }
 
     function openStartSearch() {
@@ -1747,20 +1654,9 @@ Type 'help' for commands.
       document.getElementById("startSearch").focus();
     }
 
-    function launchFromStart(app) {
-      closeMenus();
-      openApp(app);
-    }
-
-    function launchIdiotFromStart() {
-      closeMenus();
-      startIdiotSim();
-    }
-
-    function launchAverageFromStart() {
-      closeMenus();
-      startAverageVirusSim();
-    }
+    function launchFromStart(app) { closeMenus(); openApp(app); }
+    function launchIdiotFromStart() { closeMenus(); startIdiotSim(); }
+    function launchAverageFromStart() { closeMenus(); startAverageVirusSim(); }
 
     function filterApps() {
       const q = document.getElementById("startSearch").value.toLowerCase();
@@ -1770,7 +1666,6 @@ Type 'help' for commands.
       });
     }
 
-    // Window Dragging + Snap Left/Right
     let dragTarget = null, offsetX = 0, offsetY = 0, snapZone = null;
 
     function startDrag(e, win) {
@@ -1792,13 +1687,8 @@ Type 'help' for commands.
       const preview = document.getElementById("snapPreview");
       preview.className = "snap-preview";
       snapZone = null;
-      if (e.clientX <= 16) {
-        snapZone = "left";
-        preview.classList.add("left");
-      } else if (e.clientX >= window.innerWidth - 16) {
-        snapZone = "right";
-        preview.classList.add("right");
-      }
+      if (e.clientX <= 16) { snapZone = "left"; preview.classList.add("left"); }
+      else if (e.clientX >= window.innerWidth - 16) { snapZone = "right"; preview.classList.add("right"); }
     });
 
     window.addEventListener("mouseup", () => {
@@ -1822,7 +1712,6 @@ Type 'help' for commands.
       }
     });
 
-    // Calculator
     let calcExpr = "";
     function calcPress(val) {
       calcExpr += val;
@@ -1849,7 +1738,6 @@ Type 'help' for commands.
       }
     }
 
-    // Terminal
     function appendTerm(text) {
       const out = document.getElementById("termOut");
       out.textContent += text + "\n";
@@ -1864,31 +1752,18 @@ Type 'help' for commands.
       appendTerm(`PS C:\\Users\\User> ${raw}`);
       const cmd = raw.toLowerCase();
       if (!cmd) return;
-      if (cmd === "help") {
-        appendTerm("Commands: help, clear, neofetch, scan, update, lock, 000, keyboard, brick");
-      } else if (cmd === "clear") {
-        document.getElementById("termOut").textContent = "";
-      } else if (cmd === "neofetch") {
-        appendTerm("OS: Windows 11 Web Mockup (Simulated)\nShell: MockPS 7.4\nTheme: Fluent Mica/Acrylic");
-      } else if (cmd === "scan") {
-        openApp("av");
-        runAvScan();
-      } else if (cmd === "update") {
-        startWindowsUpdateSim();
-      } else if (cmd === "lock") {
-        lockScreen();
-      } else if (cmd === "000") {
-        startZeroVirusSim();
-      } else if (cmd === "keyboard") {
-        triggerKeyboardError();
-      } else if (cmd === "brick") {
-        triggerBrickScreen();
-      } else {
-        appendTerm(`Unknown command: '${raw}'. Type 'help'.`);
-      }
+      if (cmd === "help") appendTerm("Commands: help, clear, neofetch, scan, update, lock, 000, keyboard, brick");
+      else if (cmd === "clear") document.getElementById("termOut").textContent = "";
+      else if (cmd === "neofetch") appendTerm("OS: Windows 11 Web Mockup (Simulated)\nShell: MockPS 7.4\nTheme: Fluent Mica/Acrylic");
+      else if (cmd === "scan") { openApp("av"); runAvScan(); }
+      else if (cmd === "update") startWindowsUpdateSim();
+      else if (cmd === "lock") lockScreen();
+      else if (cmd === "000") startZeroVirusSim();
+      else if (cmd === "keyboard") triggerKeyboardError();
+      else if (cmd === "brick") triggerBrickScreen();
+      else appendTerm(`Unknown command: '${raw}'. Type 'help'.`);
     }
 
-    // Paint Canvas
     const canvas = document.getElementById("paintCanvas");
     const ctx = canvas.getContext("2d");
     ctx.fillStyle = "#ffffff";
@@ -1919,7 +1794,6 @@ Type 'help' for commands.
     });
     window.addEventListener("mouseup", () => { drawing = false; });
 
-    // Fake Antivirus Scan
     function runAvScan() {
       const bar = document.getElementById("avBar");
       const status = document.getElementById("avStatus");
@@ -1938,7 +1812,6 @@ Type 'help' for commands.
       }, 220);
     }
 
-    // Simulated "The Average Virus" -> 100 tabs -> Thermal shutdown (90D)
     function startAverageVirusSim() {
       if (simRunning || systemBlocked()) return;
       simRunning = true;
@@ -2000,14 +1873,9 @@ Type 'help' for commands.
       document.getElementById("thermalOverlay").classList.remove("active");
       const reboot = document.getElementById("rebootOverlay");
       reboot.classList.add("active");
-
-      setTimeout(() => {
-        reboot.classList.remove("active");
-        thermalShutdown = false;
-      }, 2000);
+      setTimeout(() => { reboot.classList.remove("active"); thermalShutdown = false; }, 2000);
     }
 
-    // Simulated Brick / Recovery Screen
     function backToRecoveryMain() {
       document.querySelectorAll(".sub-screen").forEach(el => el.classList.remove("active"));
       document.getElementById("recoveryMainView").style.display = "block";
@@ -2044,7 +1912,7 @@ Type 'help' for commands.
       document.getElementById("thermalOverlay").classList.remove("active");
       document.getElementById("lockOverlay").classList.remove("active");
       document.getElementById("updateOverlay").classList.remove("active");
-      document.getElementById("zeroOverlay").classList.remove("active");
+      stopZeroVirusSim();
       document.getElementById("recoveryOverlay").classList.add("active");
     }
 
@@ -2054,42 +1922,20 @@ Type 'help' for commands.
       backToRecoveryMain();
       const reboot = document.getElementById("rebootOverlay");
       reboot.classList.add("active");
-
-      setTimeout(() => {
-        reboot.classList.remove("active");
-        bricked = false;
-      }, 2000);
+      setTimeout(() => { reboot.classList.remove("active"); bricked = false; }, 2000);
     }
 
     window.addEventListener("keydown", (e) => {
       if (keyboardLocked) return;
-      if (locked && e.key === "Enter") {
-        e.preventDefault();
-        unlockScreen();
-        return;
-      }
-      if (thermalShutdown && e.key === "Enter") {
-        e.preventDefault();
-        restartFromThermal();
-        return;
-      }
+      if (locked && e.key === "Enter") { e.preventDefault(); unlockScreen(); return; }
+      if (thermalShutdown && e.key === "Enter") { e.preventDefault(); restartFromThermal(); return; }
       if (!bricked) return;
-      if (e.key === "Enter") {
-        e.preventDefault();
-        restartFromBrick();
-      } else if (e.key === "F1") {
-        e.preventDefault();
-        openRecoverySub("winre");
-      } else if (e.key === "F8") {
-        e.preventDefault();
-        openRecoverySub("startup");
-      } else if (e.key === "Escape") {
-        e.preventDefault();
-        openRecoverySub("uefi");
-      }
+      if (e.key === "Enter") { e.preventDefault(); restartFromBrick(); }
+      else if (e.key === "F1") { e.preventDefault(); openRecoverySub("winre"); }
+      else if (e.key === "F8") { e.preventDefault(); openRecoverySub("startup"); }
+      else if (e.key === "Escape") { e.preventDefault(); openRecoverySub("uefi"); }
     });
 
-    // Simulated "You Are An Idiot" popup spam -> BSOD -> Reboot
     function startIdiotSim() {
       if (simRunning || systemBlocked()) return;
       simRunning = true;
@@ -2143,10 +1989,7 @@ Type 'help' for commands.
       progressEl.textContent = "0% complete";
 
       const timer = setInterval(() => {
-        if (bricked || thermalShutdown || keyboardLocked || zeroRunning) {
-          clearInterval(timer);
-          return;
-        }
+        if (bricked || thermalShutdown || keyboardLocked || zeroRunning) { clearInterval(timer); return; }
         pct += 10;
         if (pct >= 100) {
           pct = 100;
@@ -2176,7 +2019,6 @@ Type 'help' for commands.
       }, 2000);
     }
 
-    // Clock & Lock Clock
     function updateClock() {
       const now = new Date();
       const time = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
