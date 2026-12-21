@@ -249,9 +249,10 @@
       z-index: 9998;
       display: none;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 64px 8vw;
+      justify-content: center;
+      padding: 56px 8vw;
       font-family: "Segoe UI", system-ui, sans-serif;
+      overflow-y: auto;
     }
 
     .recovery-overlay.active { display: flex; }
@@ -259,39 +260,57 @@
     .recovery-title {
       font-size: 42px;
       font-weight: 300;
-      margin: 0 0 18px;
+      margin: 0 0 16px;
     }
 
     .recovery-lead {
       font-size: 20px;
-      margin: 0 0 18px;
+      margin: 0 0 16px;
     }
 
     .recovery-desc {
       font-size: 15px;
       max-width: 760px;
       line-height: 1.5;
-      color: rgba(255, 255, 255, 0.9);
-      margin-bottom: 22px;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 18px;
     }
 
     .recovery-code {
       font-size: 14px;
-      color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 22px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 18px;
     }
 
     .recovery-options {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      font-size: 15px;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .key-opt-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .key-opt-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .recovery-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 12px;
-      margin-top: 28px;
+      margin-top: 24px;
     }
 
     .restart-btn {
@@ -306,6 +325,54 @@
     }
 
     .restart-btn:hover { background: #e8eef8; }
+
+    /* Sub-screens for F1 (WinRE), F8 (Startup Settings), Esc (UEFI) */
+    .sub-screen {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      max-width: 760px;
+      background: rgba(10, 32, 74, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+    }
+
+    .sub-screen.active { display: block; }
+
+    .sub-screen h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .sub-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .sub-btn {
+      padding: 8px 14px;
+      font-size: 13.5px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .sub-btn:hover { background: rgba(255, 255, 255, 0.26); }
+
+    .uefi-box {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      background: #0d1b36;
+      padding: 12px;
+      border-radius: 4px;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
 
     /* Simulated Restart Screen */
     .reboot-overlay {
@@ -587,24 +654,65 @@
 
   <!-- Simulated Recovery / Bricked Screen -->
   <div class="recovery-overlay" id="recoveryOverlay">
-    <div>
+    <div id="recoveryMainView">
       <h1 class="recovery-title">Recovery</h1>
       <div class="recovery-lead">Your PC couldn't start properly</div>
       <div class="recovery-desc">
-        After multiple tries, the operating system on your PC failed to start, so it needs to be repaired. (Simulated Brick — use Restart below to recover.)
+        After multiple tries, the operating system on your PC failed to start, so it needs to be repaired. (Simulated Brick — use any option below or restart.)
       </div>
       <div class="recovery-code">Error code: 0xc0000001</div>
       <div class="recovery-desc">
         You'll need to use recovery tools. If you don't have any installation media (like a disc or USB device), contact your PC administrator or PC/Device manufacturer.
       </div>
       <div class="recovery-options">
-        <div>Press Enter to restart</div>
-        <div>Press F1 to enter Recovery Environment (Simulated)</div>
-        <div>Press F8 for Startup Settings (Simulated)</div>
-        <div>Press Esc for UEFI Firmware Settings (Simulated)</div>
+        <button class="key-opt-btn" onclick="restartFromBrick()">Press Enter to try again (Restart)</button>
+        <button class="key-opt-btn" onclick="openRecoverySub('winre')">Press F1 to enter Recovery Environment</button>
+        <button class="key-opt-btn" onclick="openRecoverySub('startup')">Press F8 for Startup Settings</button>
+        <button class="key-opt-btn" onclick="openRecoverySub('uefi')">Press Esc for UEFI Firmware Settings</button>
       </div>
       <div class="recovery-actions">
         <button class="restart-btn" onclick="restartFromBrick()">Restart</button>
+      </div>
+    </div>
+
+    <!-- F1: Recovery Environment -->
+    <div class="sub-screen" id="sub-winre">
+      <h2>Windows Recovery Environment (Simulated)</h2>
+      <p style="margin:0; font-size:14px; color:rgba(255,255,255,0.88);">Choose a simulated recovery action:</p>
+      <div class="sub-btn-row">
+        <button class="sub-btn" onclick="runRecoveryAction('Startup Repair checked boot files and found no permanent damage.')">Startup Repair</button>
+        <button class="sub-btn" onclick="runRecoveryAction('System Restore point simulated (2026-12-20). Ready to restart.')">System Restore</button>
+        <button class="sub-btn" onclick="runRecoveryAction('bootrec /rebuildbcd (Simulated) completed.')">Command Prompt Tool</button>
+        <button class="sub-btn" onclick="restartFromBrick()">Continue & Restart</button>
+        <button class="sub-btn" onclick="backToRecoveryMain()">Back</button>
+      </div>
+      <p id="winreStatus" style="margin-top:12px; font-size:13.5px; color:#aee4ff;"></p>
+    </div>
+
+    <!-- F8: Startup Settings -->
+    <div class="sub-screen" id="sub-startup">
+      <h2>Startup Settings (Simulated)</h2>
+      <p style="margin:0; font-size:14px; color:rgba(255,255,255,0.88);">Select a simulated boot option to restart into:</p>
+      <div class="sub-btn-row">
+        <button class="sub-btn" onclick="restartFromBrick()">Enable Safe Mode</button>
+        <button class="sub-btn" onclick="restartFromBrick()">Enable Safe Mode with Networking</button>
+        <button class="sub-btn" onclick="restartFromBrick()">Disable Driver Signature Enforcement</button>
+        <button class="sub-btn" onclick="backToRecoveryMain()">Back</button>
+      </div>
+    </div>
+
+    <!-- Esc: UEFI Firmware Settings -->
+    <div class="sub-screen" id="sub-uefi">
+      <h2>UEFI Firmware Settings (Simulated)</h2>
+      <div class="uefi-box">
+        BIOS / UEFI Version: SIM-11.04.2026<br />
+        Boot Priority #1: Simulated NVMe OS Boot Manager<br />
+        Secure Boot: Enabled<br />
+        TPM 2.0: Active
+      </div>
+      <div class="sub-btn-row">
+        <button class="sub-btn" onclick="restartFromBrick()">Save & Exit (Restart)</button>
+        <button class="sub-btn" onclick="backToRecoveryMain()">Back</button>
       </div>
     </div>
   </div>
@@ -724,10 +832,28 @@
     });
 
     // Simulated Brick / Recovery Screen
+    function backToRecoveryMain() {
+      document.querySelectorAll(".sub-screen").forEach(el => el.classList.remove("active"));
+      document.getElementById("recoveryMainView").style.display = "block";
+    }
+
+    function openRecoverySub(which) {
+      document.getElementById("recoveryMainView").style.display = "none";
+      document.querySelectorAll(".sub-screen").forEach(el => el.classList.remove("active"));
+      const target = document.getElementById(`sub-${which}`);
+      if (target) target.classList.add("active");
+    }
+
+    function runRecoveryAction(msg) {
+      document.getElementById("winreStatus").textContent = msg;
+    }
+
     function triggerBrickScreen() {
       clearInterval(simInterval);
       simRunning = false;
       bricked = true;
+      backToRecoveryMain();
+      document.getElementById("winreStatus").textContent = "";
       document.getElementById("startMenu").classList.remove("open");
       document.querySelectorAll(".idiot-popup").forEach(el => el.remove());
       document.querySelectorAll(".window").forEach(w => w.classList.remove("active", "maximized"));
@@ -738,6 +864,7 @@
     function restartFromBrick() {
       if (!bricked) return;
       document.getElementById("recoveryOverlay").classList.remove("active");
+      backToRecoveryMain();
       const reboot = document.getElementById("rebootOverlay");
       reboot.classList.add("active");
 
@@ -748,9 +875,19 @@
     }
 
     window.addEventListener("keydown", (e) => {
-      if (bricked && e.key === "Enter") {
+      if (!bricked) return;
+      if (e.key === "Enter") {
         e.preventDefault();
         restartFromBrick();
+      } else if (e.key === "F1") {
+        e.preventDefault();
+        openRecoverySub("winre");
+      } else if (e.key === "F8") {
+        e.preventDefault();
+        openRecoverySub("startup");
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        openRecoverySub("uefi");
       }
     });
 
