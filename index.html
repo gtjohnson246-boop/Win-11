@@ -293,7 +293,7 @@
     /* Context Menu */
     .ctx-menu {
       position: fixed;
-      width: 195px;
+      width: 215px;
       background: var(--acrylic);
       backdrop-filter: blur(24px);
       border: 1px solid var(--border);
@@ -367,6 +367,39 @@
       padding: 24px;
     }
     .update-overlay.active { display: flex; }
+
+    /* Simulated Keyboard Not Found (F1) Screen — total soft-lock */
+    .kbd-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #000000;
+      color: #d4d4d4;
+      font-family: Consolas, "Lucida Console", "Courier New", monospace;
+      font-size: 18px;
+      line-height: 1.55;
+      padding: 36px 40px;
+      display: none;
+      flex-direction: column;
+      justify-content: flex-start;
+      cursor: none;
+    }
+    .kbd-overlay.active { display: flex; }
+    .kbd-header { color: #ffffff; font-weight: 700; margin-bottom: 18px; }
+    .kbd-error { color: #ff5c5c; font-weight: 700; margin: 18px 0 6px; }
+    .kbd-cursor {
+      display: inline-block;
+      width: 10px;
+      height: 18px;
+      background: #d4d4d4;
+      vertical-align: -3px;
+      margin-left: 6px;
+      animation: blinkCursor 0.9s steps(2, start) infinite;
+    }
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
 
     /* Simulated Virus Popups (YouAreAnIdiot) */
     .idiot-popup {
@@ -810,6 +843,10 @@
         <span class="emoji">🔥</span>
         <span>The Average Virus</span>
       </div>
+      <div class="desk-icon" onclick="triggerKeyboardError()">
+        <span class="emoji">⌨️</span>
+        <span>No Keyboard (F1)</span>
+      </div>
     </div>
 
     <!-- File Explorer -->
@@ -984,7 +1021,18 @@ Type 'help' for commands.
     <div class="ctx-sep"></div>
     <button class="ctx-item" onclick="lockScreen()">🔒 Lock Screen</button>
     <button class="ctx-item" onclick="startWindowsUpdateSim()">⬇️ Windows Update (Sim)</button>
+    <button class="ctx-item" onclick="triggerKeyboardError()">⌨️ No Keyboard (F1 Lock)</button>
     <button class="ctx-item" onclick="triggerBrickScreen()">🧱 Brick (Recovery)</button>
+  </div>
+
+  <!-- Simulated Keyboard Not Found (F1) — complete simulation lock -->
+  <div class="kbd-overlay" id="kbdOverlay" aria-live="assertive">
+    <div class="kbd-header">American Megatrends (Simulated BIOS POST)</div>
+    <div>CPU: Simulated Multi-Core Processor</div>
+    <div>Memory Testing: 16384MB OK</div>
+    <div>Auto-Detecting USB Mass Storage Devices... 00 USB mass storage devices found.</div>
+    <div class="kbd-error">Keyboard error or no keyboard present</div>
+    <div>Press F1 to continue<span class="kbd-cursor"></span></div>
   </div>
 
   <!-- Lock Screen -->
@@ -1018,6 +1066,7 @@ Type 'help' for commands.
       <div class="app-tile" data-name="idiot virus sim meme bsod" onclick="launchIdiotFromStart()"><span class="ico">☻</span><span>Idiot Sim</span></div>
       <div class="app-tile" data-name="the average virus 100 tabs thermal 90d" onclick="launchAverageFromStart()"><span class="ico">🔥</span><span>Average Virus</span></div>
       <div class="app-tile" data-name="windows update" onclick="launchUpdateFromStart()"><span class="ico">⬇️</span><span>Update Sim</span></div>
+      <div class="app-tile" data-name="keyboard error no keyboard f1 bios" onclick="launchKeyboardErrorFromStart()"><span class="ico">⌨️</span><span>No Keyboard</span></div>
     </div>
     <div class="start-footer">
       <span>👤 User</span>
@@ -1038,6 +1087,7 @@ Type 'help' for commands.
       <button class="tb-btn" title="Settings" onclick="openApp('settings')">⚙️</button>
       <button class="tb-btn" title="YouAreAnIdiot (Simulation)" onclick="startIdiotSim()">☻</button>
       <button class="tb-btn" title="The Average Virus (Simulation)" onclick="startAverageVirusSim()">🔥</button>
+      <button class="tb-btn" title="Keyboard Not Found (F1 Lock)" onclick="triggerKeyboardError()">⌨️</button>
       <button class="brick-tb-btn" title="Simulate Brick / Recovery Screen" onclick="triggerBrickScreen()">Brick</button>
     </div>
     <div class="tray" id="clock" title="Click to Lock Screen" onclick="lockScreen()"></div>
@@ -1148,11 +1198,48 @@ Type 'help' for commands.
     let thermalShutdown = false;
     let locked = false;
     let updating = false;
+    let keyboardLocked = false;
     let simInterval = null;
     let avgInterval = null;
 
     function systemBlocked() {
-      return bricked || thermalShutdown || locked || updating;
+      return bricked || thermalShutdown || locked || updating || keyboardLocked;
+    }
+
+    // Intercept EVERY input event when Keyboard Not Found (F1) is active
+    function swallowInput(e) {
+      if (!keyboardLocked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      return false;
+    }
+
+    ["keydown", "keyup", "keypress", "mousedown", "mouseup", "click", "dblclick", "contextmenu", "wheel", "touchstart"].forEach(evt => {
+      window.addEventListener(evt, swallowInput, { capture: true, passive: false });
+    });
+
+    function launchKeyboardErrorFromStart() {
+      closeMenus();
+      triggerKeyboardError();
+    }
+
+    function triggerKeyboardError() {
+      if (keyboardLocked) return;
+      clearInterval(simInterval);
+      clearInterval(avgInterval);
+      simRunning = false;
+      bricked = false;
+      thermalShutdown = false;
+      locked = false;
+      updating = false;
+      keyboardLocked = true;
+      closeMenus();
+      if (document.activeElement) document.activeElement.blur();
+      document.querySelectorAll(".idiot-popup, .avg-popup").forEach(el => el.remove());
+      document.querySelectorAll(".window").forEach(w => w.classList.remove("active", "maximized"));
+      document.querySelectorAll(".bsod-overlay, .thermal-overlay, .recovery-overlay, .lock-overlay, .update-overlay, .reboot-overlay").forEach(el => el.classList.remove("active"));
+      document.getElementById("kbdOverlay").classList.add("active");
     }
 
     function focusWin(win) {
@@ -1189,7 +1276,7 @@ Type 'help' for commands.
 
     // Lock Screen & Windows Update
     function lockScreen() {
-      if (bricked || thermalShutdown || updating) return;
+      if (bricked || thermalShutdown || updating || keyboardLocked) return;
       locked = true;
       closeMenus();
       updateClock();
@@ -1197,6 +1284,7 @@ Type 'help' for commands.
     }
 
     function unlockScreen() {
+      if (keyboardLocked) return;
       locked = false;
       document.getElementById("lockOverlay").classList.remove("active");
     }
@@ -1217,11 +1305,16 @@ Type 'help' for commands.
       label.textContent = "Working on updates 0%";
 
       const iv = setInterval(() => {
+        if (keyboardLocked) {
+          clearInterval(iv);
+          return;
+        }
         pct += 17;
         if (pct >= 100) {
           clearInterval(iv);
           label.textContent = "Working on updates 100%";
           setTimeout(() => {
+            if (keyboardLocked) return;
             overlay.classList.remove("active");
             updating = false;
             triggerReboot();
@@ -1237,8 +1330,8 @@ Type 'help' for commands.
       if (systemBlocked()) return;
       e.preventDefault();
       const menu = document.getElementById("ctxMenu");
-      const maxX = window.innerWidth - 205;
-      const maxY = window.innerHeight - 230;
+      const maxX = window.innerWidth - 225;
+      const maxY = window.innerHeight - 260;
       menu.style.left = `${Math.min(e.clientX, maxX)}px`;
       menu.style.top = `${Math.min(e.clientY, maxY)}px`;
       menu.classList.add("open");
@@ -1322,7 +1415,7 @@ Type 'help' for commands.
     }
 
     window.addEventListener("mousemove", (e) => {
-      if (!dragTarget) return;
+      if (!dragTarget || keyboardLocked) return;
       const x = Math.max(0, e.clientX - offsetX);
       const y = Math.max(0, e.clientY - offsetY);
       dragTarget.style.left = `${x}px`;
@@ -1404,7 +1497,7 @@ Type 'help' for commands.
       const cmd = raw.toLowerCase();
       if (!cmd) return;
       if (cmd === "help") {
-        appendTerm("Commands: help, clear, neofetch, scan, update, lock, brick");
+        appendTerm("Commands: help, clear, neofetch, scan, update, lock, keyboard, brick");
       } else if (cmd === "clear") {
         document.getElementById("termOut").textContent = "";
       } else if (cmd === "neofetch") {
@@ -1416,6 +1509,8 @@ Type 'help' for commands.
         startWindowsUpdateSim();
       } else if (cmd === "lock") {
         lockScreen();
+      } else if (cmd === "keyboard") {
+        triggerKeyboardError();
       } else if (cmd === "brick") {
         triggerBrickScreen();
       } else {
@@ -1437,13 +1532,14 @@ Type 'help' for commands.
     }
 
     canvas.addEventListener("mousedown", (e) => {
+      if (keyboardLocked) return;
       drawing = true;
       const r = canvas.getBoundingClientRect();
       ctx.beginPath();
       ctx.moveTo(e.clientX - r.left, e.clientY - r.top);
     });
     window.addEventListener("mousemove", (e) => {
-      if (!drawing) return;
+      if (!drawing || keyboardLocked) return;
       const r = canvas.getBoundingClientRect();
       ctx.strokeStyle = brushColor;
       ctx.lineWidth = Number(document.getElementById("brushSize").value);
@@ -1474,7 +1570,7 @@ Type 'help' for commands.
 
     // Simulated "The Average Virus" -> 100 tabs -> Thermal shutdown (90D)
     function startAverageVirusSim() {
-      if (simRunning || bricked || thermalShutdown) return;
+      if (simRunning || systemBlocked()) return;
       simRunning = true;
       closeMenus();
 
@@ -1483,7 +1579,7 @@ Type 'help' for commands.
       const maxTabs = 100;
 
       function spawnAvgTab() {
-        if (bricked || thermalShutdown) return;
+        if (bricked || thermalShutdown || keyboardLocked) return;
         const pop = document.createElement("div");
         pop.className = "avg-popup";
         const maxLeft = Math.max(10, desktop.clientWidth - 240);
@@ -1507,7 +1603,7 @@ Type 'help' for commands.
         if (count >= maxTabs) {
           clearInterval(avgInterval);
           setTimeout(() => {
-            if (!bricked) triggerThermalShutdown();
+            if (!bricked && !keyboardLocked) triggerThermalShutdown();
           }, 500);
         }
       }
@@ -1530,7 +1626,7 @@ Type 'help' for commands.
     }
 
     function restartFromThermal() {
-      if (!thermalShutdown) return;
+      if (!thermalShutdown || keyboardLocked) return;
       document.getElementById("thermalOverlay").classList.remove("active");
       const reboot = document.getElementById("rebootOverlay");
       reboot.classList.add("active");
@@ -1559,6 +1655,7 @@ Type 'help' for commands.
     }
 
     function triggerBrickScreen() {
+      if (keyboardLocked) return;
       clearInterval(simInterval);
       clearInterval(avgInterval);
       simRunning = false;
@@ -1579,7 +1676,7 @@ Type 'help' for commands.
     }
 
     function restartFromBrick() {
-      if (!bricked) return;
+      if (!bricked || keyboardLocked) return;
       document.getElementById("recoveryOverlay").classList.remove("active");
       backToRecoveryMain();
       const reboot = document.getElementById("rebootOverlay");
@@ -1592,6 +1689,7 @@ Type 'help' for commands.
     }
 
     window.addEventListener("keydown", (e) => {
+      if (keyboardLocked) return;
       if (locked && e.key === "Enter") {
         e.preventDefault();
         unlockScreen();
@@ -1620,7 +1718,7 @@ Type 'help' for commands.
 
     // Simulated "You Are An Idiot" popup spam -> BSOD -> Reboot
     function startIdiotSim() {
-      if (simRunning || bricked || thermalShutdown) return;
+      if (simRunning || systemBlocked()) return;
       simRunning = true;
       closeMenus();
 
@@ -1629,7 +1727,7 @@ Type 'help' for commands.
       const maxPopups = 10;
 
       function spawnPopup() {
-        if (bricked || thermalShutdown) return;
+        if (bricked || thermalShutdown || keyboardLocked) return;
         const pop = document.createElement("div");
         pop.className = "idiot-popup";
         const maxLeft = Math.max(20, desktop.clientWidth - 300);
@@ -1653,7 +1751,7 @@ Type 'help' for commands.
         if (count >= maxPopups) {
           clearInterval(simInterval);
           setTimeout(() => {
-            if (!bricked && !thermalShutdown) triggerBSOD();
+            if (!bricked && !thermalShutdown && !keyboardLocked) triggerBSOD();
           }, 650);
         }
       }
@@ -1663,7 +1761,7 @@ Type 'help' for commands.
     }
 
     function triggerBSOD() {
-      if (bricked || thermalShutdown) return;
+      if (bricked || thermalShutdown || keyboardLocked) return;
       const bsod = document.getElementById("bsodOverlay");
       const progressEl = document.getElementById("bsodProgress");
       bsod.classList.add("active");
@@ -1672,7 +1770,7 @@ Type 'help' for commands.
       progressEl.textContent = "0% complete";
 
       const timer = setInterval(() => {
-        if (bricked || thermalShutdown) {
+        if (bricked || thermalShutdown || keyboardLocked) {
           clearInterval(timer);
           return;
         }
@@ -1689,6 +1787,7 @@ Type 'help' for commands.
     }
 
     function triggerReboot() {
+      if (keyboardLocked) return;
       const bsod = document.getElementById("bsodOverlay");
       const reboot = document.getElementById("rebootOverlay");
 
