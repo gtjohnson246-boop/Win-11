@@ -43,7 +43,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      width: 96px;
+      width: 112px;
     }
 
     .desk-icon {
@@ -150,7 +150,7 @@
       border-color: var(--border);
     }
 
-    /* Simulated Virus Popups */
+    /* Simulated Virus Popups (YouAreAnIdiot) */
     .idiot-popup {
       position: absolute;
       width: 280px;
@@ -198,6 +198,97 @@
       font-size: 26px;
       letter-spacing: 6px;
     }
+
+    /* Simulated "The Average Virus" Popups (100 tabs) */
+    .avg-popup {
+      position: absolute;
+      width: 230px;
+      height: 120px;
+      background: #ececec;
+      color: #111;
+      border: 1px solid #888;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    .avg-titlebar {
+      height: 24px;
+      background: #1f1f1f;
+      color: #fff;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+    }
+
+    .avg-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Simulated Thermal Shutdown (90D) Screen */
+    .thermal-overlay {
+      position: fixed;
+      inset: 0;
+      background: #050505;
+      color: #e8e8e8;
+      z-index: 10001;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px 8vw;
+      font-family: Consolas, "Lucida Console", "Courier New", monospace;
+    }
+
+    .thermal-overlay.active { display: flex; }
+
+    .thermal-heading {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 28px;
+      color: #ffffff;
+    }
+
+    .thermal-line {
+      font-size: 18px;
+      line-height: 1.5;
+      max-width: 900px;
+      margin: 0 0 24px;
+    }
+
+    .thermal-url {
+      color: #4db8ff;
+      text-decoration: none;
+    }
+
+    .thermal-btn {
+      align-self: flex-start;
+      margin-top: 12px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #e8e8e8;
+      color: #050505;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .thermal-btn:hover { background: #ffffff; }
 
     /* Simulated BSOD */
     .bsod-overlay {
@@ -302,9 +393,7 @@
       text-align: left;
     }
 
-    .key-opt-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
+    .key-opt-btn:hover { background: rgba(255, 255, 255, 0.2); }
 
     .recovery-actions {
       display: flex;
@@ -380,7 +469,7 @@
       inset: 0;
       background: #000;
       color: #fff;
-      z-index: 10000;
+      z-index: 10002;
       display: none;
       flex-direction: column;
       align-items: center;
@@ -566,6 +655,10 @@
         <span class="emoji">☻</span>
         <span>YouAreAnIdiot (Sim)</span>
       </div>
+      <div class="desk-icon" onclick="startAverageVirusSim()">
+        <span class="emoji">🔥</span>
+        <span>The Average Virus</span>
+      </div>
     </div>
 
     <!-- File Explorer -->
@@ -615,7 +708,7 @@
       </div>
       <div class="win-body">
         <h3 style="margin-top:0;">Personalization</h3>
-        <p style="color:var(--muted);">Windows 11 Web Mockup — Fluent acrylic surfaces, centered taskbar, draggable windows, and simulated recovery/BSOD screens.</p>
+        <p style="color:var(--muted);">Windows 11 Web Mockup — Fluent acrylic surfaces, centered taskbar, draggable windows, and simulated recovery/BSOD/thermal screens.</p>
       </div>
     </div>
   </div>
@@ -628,9 +721,9 @@
       <div class="app-tile" data-name="file explorer pc" onclick="launchFromStart('explorer')"><span class="ico">📁</span><span>Explorer</span></div>
       <div class="app-tile" data-name="notepad notes text" onclick="launchFromStart('notepad')"><span class="ico">📝</span><span>Notepad</span></div>
       <div class="app-tile" data-name="settings config" onclick="launchFromStart('settings')"><span class="ico">⚙️</span><span>Settings</span></div>
-      <div class="app-tile" data-name="edge browser web" onclick="launchFromStart('explorer')"><span class="ico">🌐</span><span>Browser</span></div>
-      <div class="app-tile" data-name="photos images" onclick="launchFromStart('explorer')"><span class="ico">🖼️</span><span>Photos</span></div>
       <div class="app-tile" data-name="idiot virus sim meme bsod" onclick="launchIdiotFromStart()"><span class="ico">☻</span><span>Idiot Sim</span></div>
+      <div class="app-tile" data-name="the average virus 100 tabs thermal 90d" onclick="launchAverageFromStart()"><span class="ico">🔥</span><span>Average Virus</span></div>
+      <div class="app-tile" data-name="photos images" onclick="launchFromStart('explorer')"><span class="ico">🖼️</span><span>Photos</span></div>
     </div>
     <div class="start-footer">
       <span>👤 User</span>
@@ -647,9 +740,27 @@
       <button class="tb-btn" title="Notepad" onclick="openApp('notepad')">📝</button>
       <button class="tb-btn" title="Settings" onclick="openApp('settings')">⚙️</button>
       <button class="tb-btn" title="YouAreAnIdiot (Simulation)" onclick="startIdiotSim()">☻</button>
+      <button class="tb-btn" title="The Average Virus (Simulation)" onclick="startAverageVirusSim()">🔥</button>
       <button class="brick-tb-btn" title="Simulate Brick / Recovery Screen" onclick="triggerBrickScreen()">Brick</button>
     </div>
     <div class="tray" id="clock"></div>
+  </div>
+
+  <!-- Simulated Thermal Shutdown (90D) Screen -->
+  <div class="thermal-overlay" id="thermalOverlay">
+    <div class="thermal-heading">Thermal shutdown occurred</div>
+    <p class="thermal-line">
+      The System BIOS has detected that your notebook PC was put into hibernation or shutdown to avoid overheating. The system is now operating normally.
+    </p>
+    <p class="thermal-line">
+      Overheating may occur if the cooling vents are blocked or the operating temperature exceeds the specifications. The notebook PC should return to normal operation once the situation is resolved.
+    </p>
+    <p class="thermal-line">System Temperature (90D)</p>
+    <p class="thermal-line">ENTER - Continue Startup</p>
+    <p class="thermal-line">
+      For more information, please visit: <span class="thermal-url">www.hp.com\go\techcenter\startup</span>
+    </p>
+    <button class="thermal-btn" onclick="restartFromThermal()">Continue Startup (Enter)</button>
   </div>
 
   <!-- Simulated Recovery / Bricked Screen -->
@@ -705,7 +816,7 @@
     <div class="sub-screen" id="sub-uefi">
       <h2>UEFI Firmware Settings (Simulated)</h2>
       <div class="uefi-box">
-        BIOS / UEFI Version: SIM-11.04.2026<br />
+        BIOS / UEFI Version: SIM-12.20.2026<br />
         Boot Priority #1: Simulated NVMe OS Boot Manager<br />
         Secure Boot: Enabled<br />
         TPM 2.0: Active
@@ -740,7 +851,9 @@
     let zIndexCounter = 10;
     let simRunning = false;
     let bricked = false;
+    let thermalShutdown = false;
     let simInterval = null;
+    let avgInterval = null;
 
     function focusWin(win) {
       win.classList.add("active");
@@ -748,7 +861,7 @@
     }
 
     function openApp(app) {
-      if (bricked) return;
+      if (bricked || thermalShutdown) return;
       const win = document.getElementById(`win-${app}`);
       if (win) focusWin(win);
     }
@@ -768,7 +881,7 @@
     }
 
     function toggleStart() {
-      if (bricked) return;
+      if (bricked || thermalShutdown) return;
       const menu = document.getElementById("startMenu");
       menu.classList.toggle("open");
       if (menu.classList.contains("open")) {
@@ -777,7 +890,7 @@
     }
 
     function openStartSearch() {
-      if (bricked) return;
+      if (bricked || thermalShutdown) return;
       const menu = document.getElementById("startMenu");
       menu.classList.add("open");
       document.getElementById("startSearch").focus();
@@ -793,6 +906,11 @@
       startIdiotSim();
     }
 
+    function launchAverageFromStart() {
+      document.getElementById("startMenu").classList.remove("open");
+      startAverageVirusSim();
+    }
+
     function filterApps() {
       const q = document.getElementById("startSearch").value.toLowerCase();
       document.querySelectorAll("#pinnedGrid .app-tile").forEach(tile => {
@@ -805,7 +923,7 @@
     let dragTarget = null, offsetX = 0, offsetY = 0;
 
     function startDrag(e, win) {
-      if (bricked || e.target.closest(".win-controls") || win.classList.contains("maximized")) return;
+      if (bricked || thermalShutdown || e.target.closest(".win-controls") || win.classList.contains("maximized")) return;
       focusWin(win);
       dragTarget = win;
       const rect = win.getBoundingClientRect();
@@ -831,6 +949,75 @@
       }
     });
 
+    // Simulated "The Average Virus" -> 100 tabs -> Thermal shutdown (90D)
+    function startAverageVirusSim() {
+      if (simRunning || bricked || thermalShutdown) return;
+      simRunning = true;
+      document.getElementById("startMenu").classList.remove("open");
+
+      const desktop = document.getElementById("desktop");
+      let count = 0;
+      const maxTabs = 100;
+
+      function spawnAvgTab() {
+        if (bricked || thermalShutdown) return;
+        const pop = document.createElement("div");
+        pop.className = "avg-popup";
+        const maxLeft = Math.max(10, desktop.clientWidth - 240);
+        const maxTop = Math.max(10, desktop.clientHeight - 130);
+        pop.style.left = `${Math.floor(Math.random() * maxLeft)}px`;
+        pop.style.top = `${Math.floor(Math.random() * maxTop)}px`;
+        pop.style.zIndex = 600 + count;
+        pop.innerHTML = `
+          <div class="avg-titlebar">
+            <span>The Average Virus (${count + 1}/${maxTabs})</span>
+            <span>✕</span>
+          </div>
+          <div class="avg-body">
+            <div>⚠️ CPU Temp Rising (Sim)</div>
+            <div style="font-size:11px; color:#555;">Opening tab #${count + 1}...</div>
+          </div>
+        `;
+        desktop.appendChild(pop);
+        count++;
+
+        if (count >= maxTabs) {
+          clearInterval(avgInterval);
+          setTimeout(() => {
+            if (!bricked) triggerThermalShutdown();
+          }, 500);
+        }
+      }
+
+      spawnAvgTab();
+      avgInterval = setInterval(spawnAvgTab, 45);
+    }
+
+    function triggerThermalShutdown() {
+      clearInterval(avgInterval);
+      clearInterval(simInterval);
+      simRunning = false;
+      thermalShutdown = true;
+
+      document.querySelectorAll(".avg-popup, .idiot-popup").forEach(el => el.remove());
+      document.querySelectorAll(".window").forEach(w => w.classList.remove("active", "maximized"));
+      document.getElementById("bsodOverlay").classList.remove("active");
+      document.getElementById("recoveryOverlay").classList.remove("active");
+      document.getElementById("thermalOverlay").classList.add("active");
+    }
+
+    function restartFromThermal() {
+      if (!thermalShutdown) return;
+      document.getElementById("thermalOverlay").classList.remove("active");
+      const reboot = document.getElementById("rebootOverlay");
+      reboot.classList.add("active");
+
+      setTimeout(() => {
+        reboot.classList.remove("active");
+        thermalShutdown = false;
+      }, 2000);
+    }
+
     // Simulated Brick / Recovery Screen
     function backToRecoveryMain() {
       document.querySelectorAll(".sub-screen").forEach(el => el.classList.remove("active"));
@@ -850,14 +1037,17 @@
 
     function triggerBrickScreen() {
       clearInterval(simInterval);
+      clearInterval(avgInterval);
       simRunning = false;
+      thermalShutdown = false;
       bricked = true;
       backToRecoveryMain();
       document.getElementById("winreStatus").textContent = "";
       document.getElementById("startMenu").classList.remove("open");
-      document.querySelectorAll(".idiot-popup").forEach(el => el.remove());
+      document.querySelectorAll(".idiot-popup, .avg-popup").forEach(el => el.remove());
       document.querySelectorAll(".window").forEach(w => w.classList.remove("active", "maximized"));
       document.getElementById("bsodOverlay").classList.remove("active");
+      document.getElementById("thermalOverlay").classList.remove("active");
       document.getElementById("recoveryOverlay").classList.add("active");
     }
 
@@ -875,6 +1065,11 @@
     }
 
     window.addEventListener("keydown", (e) => {
+      if (thermalShutdown && e.key === "Enter") {
+        e.preventDefault();
+        restartFromThermal();
+        return;
+      }
       if (!bricked) return;
       if (e.key === "Enter") {
         e.preventDefault();
@@ -893,7 +1088,7 @@
 
     // Simulated "You Are An Idiot" popup spam -> BSOD -> Reboot
     function startIdiotSim() {
-      if (simRunning || bricked) return;
+      if (simRunning || bricked || thermalShutdown) return;
       simRunning = true;
       document.getElementById("startMenu").classList.remove("open");
 
@@ -902,7 +1097,7 @@
       const maxPopups = 10;
 
       function spawnPopup() {
-        if (bricked) return;
+        if (bricked || thermalShutdown) return;
         const pop = document.createElement("div");
         pop.className = "idiot-popup";
         const maxLeft = Math.max(20, desktop.clientWidth - 300);
@@ -926,7 +1121,7 @@
         if (count >= maxPopups) {
           clearInterval(simInterval);
           setTimeout(() => {
-            if (!bricked) triggerBSOD();
+            if (!bricked && !thermalShutdown) triggerBSOD();
           }, 650);
         }
       }
@@ -936,7 +1131,7 @@
     }
 
     function triggerBSOD() {
-      if (bricked) return;
+      if (bricked || thermalShutdown) return;
       const bsod = document.getElementById("bsodOverlay");
       const progressEl = document.getElementById("bsodProgress");
       bsod.classList.add("active");
@@ -945,7 +1140,7 @@
       progressEl.textContent = "0% complete";
 
       const timer = setInterval(() => {
-        if (bricked) {
+        if (bricked || thermalShutdown) {
           clearInterval(timer);
           return;
         }
@@ -965,7 +1160,7 @@
       const bsod = document.getElementById("bsodOverlay");
       const reboot = document.getElementById("rebootOverlay");
 
-      document.querySelectorAll(".idiot-popup").forEach(el => el.remove());
+      document.querySelectorAll(".idiot-popup, .avg-popup").forEach(el => el.remove());
       document.querySelectorAll(".window").forEach(w => w.classList.remove("active", "maximized"));
 
       bsod.classList.remove("active");
