@@ -6,9 +6,9 @@
   <title>Windows 11 Web Mockup</title>
   <style>
     :root {
-      --acrylic: rgba(32, 32, 32, 0.72);
-      --mica: rgba(28, 28, 30, 0.85);
-      --border: rgba(255, 255, 255, 0.12);
+      --acrylic: rgba(32, 32, 32, 0.74);
+      --mica: rgba(28, 28, 30, 0.88);
+      --border: rgba(255, 255, 255, 0.14);
       --accent: #60cdff;
       --text: #f3f3f3;
       --muted: #b8b8b8;
@@ -30,6 +30,37 @@
         #0c1021;
     }
 
+    body.theme-sunset {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 107, 107, 0.5), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(255, 190, 61, 0.45), transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(145, 70, 255, 0.4), transparent 50%),
+        #1a0c18;
+    }
+
+    body.theme-emerald {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.45), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(6, 182, 212, 0.4), transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(132, 204, 22, 0.3), transparent 50%),
+        #071916;
+    }
+
+    /* Snap Preview Ghost */
+    .snap-preview {
+      position: fixed;
+      top: 6px;
+      height: calc(100vh - 60px);
+      background: rgba(96, 205, 255, 0.16);
+      border: 1px solid rgba(96, 205, 255, 0.65);
+      border-radius: 8px;
+      pointer-events: none;
+      display: none;
+      z-index: 250;
+    }
+    .snap-preview.left { display: block; left: 6px; width: calc(50% - 10px); }
+    .snap-preview.right { display: block; left: calc(50% + 4px); width: calc(50% - 10px); }
+
     /* Desktop Icons */
     .desktop {
       position: relative;
@@ -42,8 +73,11 @@
     .desktop-icons {
       display: flex;
       flex-direction: column;
+      flex-wrap: wrap;
+      max-height: 100%;
+      align-content: flex-start;
       gap: 8px;
-      width: 112px;
+      width: 240px;
     }
 
     .desk-icon {
@@ -51,6 +85,7 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
+      width: 104px;
       padding: 8px 4px;
       border-radius: 6px;
       cursor: pointer;
@@ -68,7 +103,9 @@
       top: 70px;
       left: 160px;
       width: 620px;
-      height: 400px;
+      height: 410px;
+      min-width: 280px;
+      min-height: 200px;
       background: var(--mica);
       backdrop-filter: blur(24px);
       border: 1px solid var(--border);
@@ -77,6 +114,7 @@
       display: none;
       flex-direction: column;
       overflow: hidden;
+      resize: both;
     }
 
     .window.active { display: flex; }
@@ -86,6 +124,7 @@
       width: 100% !important;
       height: calc(100vh - 48px) !important;
       border-radius: 0;
+      resize: none;
     }
 
     .titlebar {
@@ -98,6 +137,7 @@
       border-bottom: 1px solid var(--border);
       cursor: grab;
       font-size: 12.5px;
+      flex-shrink: 0;
     }
 
     .win-controls { display: flex; height: 100%; }
@@ -150,6 +190,184 @@
       border-color: var(--border);
     }
 
+    /* Calculator */
+    .calc-wrap { display: flex; flex-direction: column; gap: 10px; height: 100%; }
+    .calc-display {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      text-align: right;
+      font-size: 24px;
+      font-family: Consolas, monospace;
+      overflow-x: auto;
+      user-select: text;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      flex: 1;
+    }
+    .calc-btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .calc-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .calc-btn.eq { background: #0078d7; border-color: #3a9cf0; }
+    .calc-btn.eq:hover { background: #1988e6; }
+
+    /* Terminal */
+    .term-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: #0b0b0c;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      padding: 10px;
+      user-select: text;
+    }
+    .term-out {
+      flex: 1;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+    .term-row { display: flex; align-items: center; gap: 6px; }
+    .term-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #60cdff;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    /* Paint */
+    .paint-wrap { display: flex; flex-direction: column; height: 100%; gap: 8px; }
+    .paint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+    }
+    .paint-canvas {
+      flex: 1;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 6px;
+      cursor: crosshair;
+    }
+
+    /* Antivirus Scan */
+    .scan-bar-bg {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .scan-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0078d7, #60cdff);
+      transition: width 0.15s linear;
+    }
+
+    /* Context Menu */
+    .ctx-menu {
+      position: fixed;
+      width: 195px;
+      background: var(--acrylic);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      display: none;
+      flex-direction: column;
+      z-index: 120;
+      font-size: 12.5px;
+    }
+    .ctx-menu.open { display: flex; }
+    .ctx-item {
+      padding: 7px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+    .ctx-item:hover { background: var(--hover); }
+    .ctx-sep { height: 1px; background: var(--border); margin: 4px 0; }
+
+    /* Lock Screen */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12vh 24px 10vh;
+      background:
+        linear-gradient(180deg, rgba(8, 12, 26, 0.55), rgba(8, 12, 26, 0.82)),
+        radial-gradient(circle at 30% 25%, rgba(0, 162, 255, 0.5), transparent 45%),
+        radial-gradient(circle at 75% 35%, rgba(164, 69, 255, 0.45), transparent 50%),
+        #0a0f20;
+      backdrop-filter: blur(12px);
+    }
+    .lock-overlay.active { display: flex; }
+    .lock-time { font-size: 68px; font-weight: 600; letter-spacing: -1px; }
+    .lock-date { font-size: 18px; color: rgba(255, 255, 255, 0.88); margin-top: 4px; text-align: center; }
+    .unlock-btn {
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .unlock-btn:hover { background: rgba(255, 255, 255, 0.25); }
+
+    /* Fake Windows Update Screen */
+    .update-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10001;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: #0d162b;
+      color: #ffffff;
+      text-align: center;
+      padding: 24px;
+    }
+    .update-overlay.active { display: flex; }
+
     /* Simulated Virus Popups (YouAreAnIdiot) */
     .idiot-popup {
       position: absolute;
@@ -194,10 +412,7 @@
       padding: 10px;
     }
 
-    .idiot-smileys {
-      font-size: 26px;
-      letter-spacing: 6px;
-    }
+    .idiot-smileys { font-size: 26px; letter-spacing: 6px; }
 
     /* Simulated "The Average Virus" Popups (100 tabs) */
     .avg-popup {
@@ -212,7 +427,6 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      font-family: "Segoe UI", system-ui, sans-serif;
     }
 
     .avg-titlebar {
@@ -269,10 +483,7 @@
       margin: 0 0 24px;
     }
 
-    .thermal-url {
-      color: #4db8ff;
-      text-decoration: none;
-    }
+    .thermal-url { color: #4db8ff; }
 
     .thermal-btn {
       align-self: flex-start;
@@ -287,8 +498,6 @@
       cursor: pointer;
       font-weight: 700;
     }
-
-    .thermal-btn:hover { background: #ffffff; }
 
     /* Simulated BSOD */
     .bsod-overlay {
@@ -305,31 +514,10 @@
     }
 
     .bsod-overlay.active { display: flex; }
-
-    .bsod-face {
-      font-size: 96px;
-      font-weight: 300;
-      margin-bottom: 20px;
-      line-height: 1;
-    }
-
-    .bsod-text {
-      font-size: 24px;
-      max-width: 720px;
-      line-height: 1.4;
-      margin-bottom: 24px;
-    }
-
-    .bsod-progress {
-      font-size: 22px;
-      margin-bottom: 28px;
-    }
-
-    .bsod-meta {
-      font-size: 14px;
-      opacity: 0.9;
-      line-height: 1.6;
-    }
+    .bsod-face { font-size: 96px; font-weight: 300; margin-bottom: 20px; line-height: 1; }
+    .bsod-text { font-size: 24px; max-width: 720px; line-height: 1.4; margin-bottom: 24px; }
+    .bsod-progress { font-size: 22px; margin-bottom: 28px; }
+    .bsod-meta { font-size: 14px; opacity: 0.9; line-height: 1.6; }
 
     /* Simulated Recovery / Bricked Screen */
     .recovery-overlay {
@@ -347,39 +535,11 @@
     }
 
     .recovery-overlay.active { display: flex; }
-
-    .recovery-title {
-      font-size: 42px;
-      font-weight: 300;
-      margin: 0 0 16px;
-    }
-
-    .recovery-lead {
-      font-size: 20px;
-      margin: 0 0 16px;
-    }
-
-    .recovery-desc {
-      font-size: 15px;
-      max-width: 760px;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.92);
-      margin-bottom: 18px;
-    }
-
-    .recovery-code {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.88);
-      margin-bottom: 18px;
-    }
-
-    .recovery-options {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-      margin-top: 6px;
-    }
+    .recovery-title { font-size: 42px; font-weight: 300; margin: 0 0 16px; }
+    .recovery-lead { font-size: 20px; margin: 0 0 16px; }
+    .recovery-desc { font-size: 15px; max-width: 760px; line-height: 1.5; color: rgba(255, 255, 255, 0.92); margin-bottom: 18px; }
+    .recovery-code { font-size: 14px; color: rgba(255, 255, 255, 0.88); margin-bottom: 18px; }
+    .recovery-options { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 6px; }
 
     .key-opt-btn {
       background: rgba(255, 255, 255, 0.08);
@@ -392,15 +552,9 @@
       cursor: pointer;
       text-align: left;
     }
-
     .key-opt-btn:hover { background: rgba(255, 255, 255, 0.2); }
 
-    .recovery-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 24px;
-    }
+    .recovery-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
     .restart-btn {
       padding: 10px 22px;
@@ -413,9 +567,6 @@
       cursor: pointer;
     }
 
-    .restart-btn:hover { background: #e8eef8; }
-
-    /* Sub-screens for F1 (WinRE), F8 (Startup Settings), Esc (UEFI) */
     .sub-screen {
       display: none;
       margin-top: 20px;
@@ -425,21 +576,9 @@
       border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 6px;
     }
-
     .sub-screen.active { display: block; }
-
-    .sub-screen h2 {
-      margin: 0 0 10px;
-      font-size: 20px;
-      font-weight: 500;
-    }
-
-    .sub-btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
+    .sub-screen h2 { margin: 0 0 10px; font-size: 20px; font-weight: 500; }
+    .sub-btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 
     .sub-btn {
       padding: 8px 14px;
@@ -450,7 +589,6 @@
       border-radius: 4px;
       cursor: pointer;
     }
-
     .sub-btn:hover { background: rgba(255, 255, 255, 0.26); }
 
     .uefi-box {
@@ -477,7 +615,6 @@
       gap: 18px;
       font-size: 18px;
     }
-
     .reboot-overlay.active { display: flex; }
 
     .spinner {
@@ -488,7 +625,6 @@
       border-radius: 50%;
       animation: spin 0.9s linear infinite;
     }
-
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Start Menu */
@@ -509,7 +645,6 @@
       transition: opacity 0.16s ease, transform 0.16s ease;
       z-index: 20;
     }
-
     .start-menu.open {
       opacity: 1;
       pointer-events: auto;
@@ -595,13 +730,13 @@
     }
 
     .tb-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border: none;
       border-radius: 6px;
       background: transparent;
       color: var(--text);
-      font-size: 18px;
+      font-size: 17px;
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -610,8 +745,8 @@
 
     .brick-tb-btn {
       height: 32px;
-      padding: 0 12px;
-      margin-left: 6px;
+      padding: 0 11px;
+      margin-left: 4px;
       border: 1px solid rgba(255, 110, 110, 0.45);
       border-radius: 6px;
       background: rgba(196, 43, 28, 0.28);
@@ -620,10 +755,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .brick-tb-btn:hover {
-      background: rgba(196, 43, 28, 0.65);
-      color: #ffffff;
-    }
+    .brick-tb-btn:hover { background: rgba(196, 43, 28, 0.65); color: #ffffff; }
 
     .tray {
       margin-left: auto;
@@ -632,12 +764,15 @@
       line-height: 1.25;
       padding: 4px 8px;
       border-radius: 6px;
+      cursor: pointer;
     }
     .tray:hover { background: var(--hover); }
   </style>
 </head>
 <body>
-  <div class="desktop" id="desktop">
+  <div class="snap-preview" id="snapPreview"></div>
+
+  <div class="desktop" id="desktop" oncontextmenu="openContextMenu(event)">
     <div class="desktop-icons">
       <div class="desk-icon" ondblclick="openApp('explorer')">
         <span class="emoji">📁</span>
@@ -651,9 +786,25 @@
         <span class="emoji">⚙️</span>
         <span>Settings</span>
       </div>
+      <div class="desk-icon" ondblclick="openApp('calc')">
+        <span class="emoji">🧮</span>
+        <span>Calculator</span>
+      </div>
+      <div class="desk-icon" ondblclick="openApp('terminal')">
+        <span class="emoji">💻</span>
+        <span>Terminal</span>
+      </div>
+      <div class="desk-icon" ondblclick="openApp('paint')">
+        <span class="emoji">🎨</span>
+        <span>Paint</span>
+      </div>
+      <div class="desk-icon" ondblclick="openApp('av')">
+        <span class="emoji">🛡️</span>
+        <span>Security Scan</span>
+      </div>
       <div class="desk-icon" ondblclick="startIdiotSim()">
         <span class="emoji">☻</span>
-        <span>YouAreAnIdiot (Sim)</span>
+        <span>YouAreAnIdiot</span>
       </div>
       <div class="desk-icon" onclick="startAverageVirusSim()">
         <span class="emoji">🔥</span>
@@ -682,7 +833,7 @@
     </div>
 
     <!-- Notepad -->
-    <div class="window" id="win-notepad" data-app="notepad" style="top:110px; left:240px;">
+    <div class="window" id="win-notepad" data-app="notepad" style="top:100px; left:220px;">
       <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
         <span>📝 Untitled - Notepad</span>
         <div class="win-controls">
@@ -692,12 +843,12 @@
         </div>
       </div>
       <div class="win-body" style="padding:0;">
-        <textarea class="notepad" placeholder="Type your notes here..."></textarea>
+        <textarea class="notepad" id="notepadArea" placeholder="Type your notes here..."></textarea>
       </div>
     </div>
 
     <!-- Settings -->
-    <div class="window" id="win-settings" data-app="settings" style="top:140px; left:310px;">
+    <div class="window" id="win-settings" data-app="settings" style="top:130px; left:280px;">
       <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
         <span>⚙️ Settings</span>
         <div class="win-controls">
@@ -708,9 +859,148 @@
       </div>
       <div class="win-body">
         <h3 style="margin-top:0;">Personalization</h3>
-        <p style="color:var(--muted);">Windows 11 Web Mockup — Fluent acrylic surfaces, centered taskbar, draggable windows, and simulated recovery/BSOD/thermal screens.</p>
+        <p style="color:var(--muted);">Switch wallpaper accent theme or lock the desktop:</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <button class="sub-btn" onclick="setTheme('')">Default Aurora</button>
+          <button class="sub-btn" onclick="setTheme('theme-sunset')">Sunset</button>
+          <button class="sub-btn" onclick="setTheme('theme-emerald')">Emerald</button>
+        </div>
+        <button class="sub-btn" onclick="lockScreen()">Lock PC</button>
       </div>
     </div>
+
+    <!-- Calculator -->
+    <div class="window" id="win-calc" data-app="calc" style="top:90px; left:340px; width:300px; height:390px;">
+      <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
+        <span>🧮 Calculator</span>
+        <div class="win-controls">
+          <button class="win-btn" onclick="minimizeWin('win-calc')">—</button>
+          <button class="win-btn" onclick="toggleMax('win-calc')">☐</button>
+          <button class="win-btn close" onclick="closeWin('win-calc')">✕</button>
+        </div>
+      </div>
+      <div class="win-body">
+        <div class="calc-wrap">
+          <div class="calc-display" id="calcDisp">0</div>
+          <div class="calc-grid">
+            <button class="calc-btn" onclick="calcClear()">C</button>
+            <button class="calc-btn" onclick="calcPress('(')">(</button>
+            <button class="calc-btn" onclick="calcPress(')')">)</button>
+            <button class="calc-btn" onclick="calcPress('/')">÷</button>
+            <button class="calc-btn" onclick="calcPress('7')">7</button>
+            <button class="calc-btn" onclick="calcPress('8')">8</button>
+            <button class="calc-btn" onclick="calcPress('9')">9</button>
+            <button class="calc-btn" onclick="calcPress('*')">×</button>
+            <button class="calc-btn" onclick="calcPress('4')">4</button>
+            <button class="calc-btn" onclick="calcPress('5')">5</button>
+            <button class="calc-btn" onclick="calcPress('6')">6</button>
+            <button class="calc-btn" onclick="calcPress('-')">−</button>
+            <button class="calc-btn" onclick="calcPress('1')">1</button>
+            <button class="calc-btn" onclick="calcPress('2')">2</button>
+            <button class="calc-btn" onclick="calcPress('3')">3</button>
+            <button class="calc-btn" onclick="calcPress('+')">+</button>
+            <button class="calc-btn" onclick="calcPress('0')" style="grid-column:span 2;">0</button>
+            <button class="calc-btn" onclick="calcPress('.')">.</button>
+            <button class="calc-btn eq" onclick="calcEval()">=</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Terminal -->
+    <div class="window" id="win-terminal" data-app="terminal" style="top:120px; left:210px; width:560px; height:340px;">
+      <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
+        <span>💻 Terminal (Simulated)</span>
+        <div class="win-controls">
+          <button class="win-btn" onclick="minimizeWin('win-terminal')">—</button>
+          <button class="win-btn" onclick="toggleMax('win-terminal')">☐</button>
+          <button class="win-btn close" onclick="closeWin('win-terminal')">✕</button>
+        </div>
+      </div>
+      <div class="win-body" style="padding:0;">
+        <div class="term-wrap" onclick="document.getElementById('termInput').focus()">
+          <div class="term-out" id="termOut">Windows 11 Mockup Shell [Simulated]
+Type 'help' for commands.
+</div>
+          <div class="term-row">
+            <span style="color:#6ee7b7;">PS C:\Users\User&gt;</span>
+            <input class="term-input" id="termInput" onkeydown="handleTermKey(event)" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paint -->
+    <div class="window" id="win-paint" data-app="paint" style="top:85px; left:250px; width:560px; height:420px;">
+      <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
+        <span>🎨 Paint</span>
+        <div class="win-controls">
+          <button class="win-btn" onclick="minimizeWin('win-paint')">—</button>
+          <button class="win-btn" onclick="toggleMax('win-paint')">☐</button>
+          <button class="win-btn close" onclick="closeWin('win-paint')">✕</button>
+        </div>
+      </div>
+      <div class="win-body">
+        <div class="paint-wrap">
+          <div class="paint-bar">
+            <span>Color:</span>
+            <button class="swatch" style="background:#111111;" onclick="setBrushColor('#111111')"></button>
+            <button class="swatch" style="background:#ef4444;" onclick="setBrushColor('#ef4444')"></button>
+            <button class="swatch" style="background:#3b82f6;" onclick="setBrushColor('#3b82f6')"></button>
+            <button class="swatch" style="background:#10b981;" onclick="setBrushColor('#10b981')"></button>
+            <button class="swatch" style="background:#f59e0b;" onclick="setBrushColor('#f59e0b')"></button>
+            <label>Size <input type="range" id="brushSize" min="2" max="20" value="4" style="vertical-align:middle;" /></label>
+            <button class="sub-btn" onclick="clearPaint()">Clear</button>
+          </div>
+          <canvas class="paint-canvas" id="paintCanvas" width="520" height="310"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fake Antivirus Scan -->
+    <div class="window" id="win-av" data-app="av" style="top:150px; left:300px; width:440px; height:250px;">
+      <div class="titlebar" onmousedown="startDrag(event, this.parentElement)">
+        <span>🛡️ Windows Security (Simulated)</span>
+        <div class="win-controls">
+          <button class="win-btn" onclick="minimizeWin('win-av')">—</button>
+          <button class="win-btn" onclick="toggleMax('win-av')">☐</button>
+          <button class="win-btn close" onclick="closeWin('win-av')">✕</button>
+        </div>
+      </div>
+      <div class="win-body">
+        <h3 style="margin-top:0;">Quick Scan</h3>
+        <div id="avStatus">Ready to scan simulated files.</div>
+        <div class="scan-bar-bg"><div class="scan-bar-fill" id="avBar"></div></div>
+        <button class="sub-btn" onclick="runAvScan()">Start Scan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right-Click Desktop Context Menu -->
+  <div class="ctx-menu" id="ctxMenu">
+    <button class="ctx-item" onclick="ctxRefresh()">🔄 Refresh</button>
+    <button class="ctx-item" onclick="ctxNewNote()">📝 New Note</button>
+    <button class="ctx-item" onclick="ctxPersonalize()">🎨 Personalize</button>
+    <div class="ctx-sep"></div>
+    <button class="ctx-item" onclick="lockScreen()">🔒 Lock Screen</button>
+    <button class="ctx-item" onclick="startWindowsUpdateSim()">⬇️ Windows Update (Sim)</button>
+    <button class="ctx-item" onclick="triggerBrickScreen()">🧱 Brick (Recovery)</button>
+  </div>
+
+  <!-- Lock Screen -->
+  <div class="lock-overlay" id="lockOverlay">
+    <div>
+      <div class="lock-time" id="lockTime"></div>
+      <div class="lock-date" id="lockDate"></div>
+    </div>
+    <button class="unlock-btn" onclick="unlockScreen()">Click or press Enter to sign in</button>
+  </div>
+
+  <!-- Fake Windows Update Screen -->
+  <div class="update-overlay" id="updateOverlay">
+    <div class="spinner"></div>
+    <div style="font-size:22px; font-weight:500;" id="updateText">Working on updates 0%</div>
+    <div style="font-size:14px; color:#b8c7e0;">Simulated Update — Don't turn off your PC</div>
   </div>
 
   <!-- Start Menu -->
@@ -720,14 +1010,18 @@
     <div class="pinned-grid" id="pinnedGrid">
       <div class="app-tile" data-name="file explorer pc" onclick="launchFromStart('explorer')"><span class="ico">📁</span><span>Explorer</span></div>
       <div class="app-tile" data-name="notepad notes text" onclick="launchFromStart('notepad')"><span class="ico">📝</span><span>Notepad</span></div>
-      <div class="app-tile" data-name="settings config" onclick="launchFromStart('settings')"><span class="ico">⚙️</span><span>Settings</span></div>
+      <div class="app-tile" data-name="settings config theme" onclick="launchFromStart('settings')"><span class="ico">⚙️</span><span>Settings</span></div>
+      <div class="app-tile" data-name="calculator math" onclick="launchFromStart('calc')"><span class="ico">🧮</span><span>Calculator</span></div>
+      <div class="app-tile" data-name="terminal shell command" onclick="launchFromStart('terminal')"><span class="ico">💻</span><span>Terminal</span></div>
+      <div class="app-tile" data-name="paint draw canvas" onclick="launchFromStart('paint')"><span class="ico">🎨</span><span>Paint</span></div>
+      <div class="app-tile" data-name="security antivirus scan" onclick="launchFromStart('av')"><span class="ico">🛡️</span><span>Security</span></div>
       <div class="app-tile" data-name="idiot virus sim meme bsod" onclick="launchIdiotFromStart()"><span class="ico">☻</span><span>Idiot Sim</span></div>
       <div class="app-tile" data-name="the average virus 100 tabs thermal 90d" onclick="launchAverageFromStart()"><span class="ico">🔥</span><span>Average Virus</span></div>
-      <div class="app-tile" data-name="photos images" onclick="launchFromStart('explorer')"><span class="ico">🖼️</span><span>Photos</span></div>
+      <div class="app-tile" data-name="windows update" onclick="launchUpdateFromStart()"><span class="ico">⬇️</span><span>Update Sim</span></div>
     </div>
     <div class="start-footer">
       <span>👤 User</span>
-      <span style="cursor:pointer;" onclick="toggleStart()">⏻</span>
+      <span style="cursor:pointer;" title="Lock" onclick="lockScreen()">🔒</span>
     </div>
   </div>
 
@@ -738,12 +1032,15 @@
       <button class="tb-btn" title="Search" onclick="openStartSearch()">🔍</button>
       <button class="tb-btn" title="File Explorer" onclick="openApp('explorer')">📁</button>
       <button class="tb-btn" title="Notepad" onclick="openApp('notepad')">📝</button>
+      <button class="tb-btn" title="Calculator" onclick="openApp('calc')">🧮</button>
+      <button class="tb-btn" title="Terminal" onclick="openApp('terminal')">💻</button>
+      <button class="tb-btn" title="Paint" onclick="openApp('paint')">🎨</button>
       <button class="tb-btn" title="Settings" onclick="openApp('settings')">⚙️</button>
       <button class="tb-btn" title="YouAreAnIdiot (Simulation)" onclick="startIdiotSim()">☻</button>
       <button class="tb-btn" title="The Average Virus (Simulation)" onclick="startAverageVirusSim()">🔥</button>
       <button class="brick-tb-btn" title="Simulate Brick / Recovery Screen" onclick="triggerBrickScreen()">Brick</button>
     </div>
-    <div class="tray" id="clock"></div>
+    <div class="tray" id="clock" title="Click to Lock Screen" onclick="lockScreen()"></div>
   </div>
 
   <!-- Simulated Thermal Shutdown (90D) Screen -->
@@ -786,13 +1083,12 @@
       </div>
     </div>
 
-    <!-- F1: Recovery Environment -->
     <div class="sub-screen" id="sub-winre">
       <h2>Windows Recovery Environment (Simulated)</h2>
       <p style="margin:0; font-size:14px; color:rgba(255,255,255,0.88);">Choose a simulated recovery action:</p>
       <div class="sub-btn-row">
         <button class="sub-btn" onclick="runRecoveryAction('Startup Repair checked boot files and found no permanent damage.')">Startup Repair</button>
-        <button class="sub-btn" onclick="runRecoveryAction('System Restore point simulated (2026-12-20). Ready to restart.')">System Restore</button>
+        <button class="sub-btn" onclick="runRecoveryAction('System Restore point simulated. Ready to restart.')">System Restore</button>
         <button class="sub-btn" onclick="runRecoveryAction('bootrec /rebuildbcd (Simulated) completed.')">Command Prompt Tool</button>
         <button class="sub-btn" onclick="restartFromBrick()">Continue & Restart</button>
         <button class="sub-btn" onclick="backToRecoveryMain()">Back</button>
@@ -800,7 +1096,6 @@
       <p id="winreStatus" style="margin-top:12px; font-size:13.5px; color:#aee4ff;"></p>
     </div>
 
-    <!-- F8: Startup Settings -->
     <div class="sub-screen" id="sub-startup">
       <h2>Startup Settings (Simulated)</h2>
       <p style="margin:0; font-size:14px; color:rgba(255,255,255,0.88);">Select a simulated boot option to restart into:</p>
@@ -812,7 +1107,6 @@
       </div>
     </div>
 
-    <!-- Esc: UEFI Firmware Settings -->
     <div class="sub-screen" id="sub-uefi">
       <h2>UEFI Firmware Settings (Simulated)</h2>
       <div class="uefi-box">
@@ -852,8 +1146,14 @@
     let simRunning = false;
     let bricked = false;
     let thermalShutdown = false;
+    let locked = false;
+    let updating = false;
     let simInterval = null;
     let avgInterval = null;
+
+    function systemBlocked() {
+      return bricked || thermalShutdown || locked || updating;
+    }
 
     function focusWin(win) {
       win.classList.add("active");
@@ -861,9 +1161,12 @@
     }
 
     function openApp(app) {
-      if (bricked || thermalShutdown) return;
+      if (systemBlocked()) return;
       const win = document.getElementById(`win-${app}`);
-      if (win) focusWin(win);
+      if (win) {
+        focusWin(win);
+        if (app === "terminal") setTimeout(() => document.getElementById("termInput").focus(), 30);
+      }
     }
 
     function closeWin(id) {
@@ -880,8 +1183,94 @@
       focusWin(win);
     }
 
+    function setTheme(cls) {
+      document.body.className = cls;
+    }
+
+    // Lock Screen & Windows Update
+    function lockScreen() {
+      if (bricked || thermalShutdown || updating) return;
+      locked = true;
+      closeMenus();
+      updateClock();
+      document.getElementById("lockOverlay").classList.add("active");
+    }
+
+    function unlockScreen() {
+      locked = false;
+      document.getElementById("lockOverlay").classList.remove("active");
+    }
+
+    function launchUpdateFromStart() {
+      closeMenus();
+      startWindowsUpdateSim();
+    }
+
+    function startWindowsUpdateSim() {
+      if (systemBlocked()) return;
+      updating = true;
+      closeMenus();
+      const overlay = document.getElementById("updateOverlay");
+      const label = document.getElementById("updateText");
+      overlay.classList.add("active");
+      let pct = 0;
+      label.textContent = "Working on updates 0%";
+
+      const iv = setInterval(() => {
+        pct += 17;
+        if (pct >= 100) {
+          clearInterval(iv);
+          label.textContent = "Working on updates 100%";
+          setTimeout(() => {
+            overlay.classList.remove("active");
+            updating = false;
+            triggerReboot();
+          }, 500);
+        } else {
+          label.textContent = `Working on updates ${pct}%`;
+        }
+      }, 320);
+    }
+
+    // Context Menu
+    function openContextMenu(e) {
+      if (systemBlocked()) return;
+      e.preventDefault();
+      const menu = document.getElementById("ctxMenu");
+      const maxX = window.innerWidth - 205;
+      const maxY = window.innerHeight - 230;
+      menu.style.left = `${Math.min(e.clientX, maxX)}px`;
+      menu.style.top = `${Math.min(e.clientY, maxY)}px`;
+      menu.classList.add("open");
+    }
+
+    function closeMenus() {
+      document.getElementById("startMenu").classList.remove("open");
+      document.getElementById("ctxMenu").classList.remove("open");
+    }
+
+    function ctxRefresh() {
+      closeMenus();
+      const d = document.getElementById("desktop");
+      d.style.opacity = "0.65";
+      setTimeout(() => { d.style.opacity = "1"; }, 140);
+    }
+
+    function ctxNewNote() {
+      closeMenus();
+      openApp("notepad");
+      document.getElementById("notepadArea").focus();
+    }
+
+    function ctxPersonalize() {
+      closeMenus();
+      openApp("settings");
+    }
+
+    // Start Menu
     function toggleStart() {
-      if (bricked || thermalShutdown) return;
+      if (systemBlocked()) return;
+      document.getElementById("ctxMenu").classList.remove("open");
       const menu = document.getElementById("startMenu");
       menu.classList.toggle("open");
       if (menu.classList.contains("open")) {
@@ -890,24 +1279,25 @@
     }
 
     function openStartSearch() {
-      if (bricked || thermalShutdown) return;
+      if (systemBlocked()) return;
+      document.getElementById("ctxMenu").classList.remove("open");
       const menu = document.getElementById("startMenu");
       menu.classList.add("open");
       document.getElementById("startSearch").focus();
     }
 
     function launchFromStart(app) {
+      closeMenus();
       openApp(app);
-      document.getElementById("startMenu").classList.remove("open");
     }
 
     function launchIdiotFromStart() {
-      document.getElementById("startMenu").classList.remove("open");
+      closeMenus();
       startIdiotSim();
     }
 
     function launchAverageFromStart() {
-      document.getElementById("startMenu").classList.remove("open");
+      closeMenus();
       startAverageVirusSim();
     }
 
@@ -919,11 +1309,11 @@
       });
     }
 
-    // Window Dragging
-    let dragTarget = null, offsetX = 0, offsetY = 0;
+    // Window Dragging + Snap Left/Right
+    let dragTarget = null, offsetX = 0, offsetY = 0, snapZone = null;
 
     function startDrag(e, win) {
-      if (bricked || thermalShutdown || e.target.closest(".win-controls") || win.classList.contains("maximized")) return;
+      if (systemBlocked() || e.target.closest(".win-controls") || win.classList.contains("maximized")) return;
       focusWin(win);
       dragTarget = win;
       const rect = win.getBoundingClientRect();
@@ -933,27 +1323,160 @@
 
     window.addEventListener("mousemove", (e) => {
       if (!dragTarget) return;
-      dragTarget.style.left = `${Math.max(0, e.clientX - offsetX)}px`;
-      dragTarget.style.top = `${Math.max(0, e.clientY - offsetY)}px`;
+      const x = Math.max(0, e.clientX - offsetX);
+      const y = Math.max(0, e.clientY - offsetY);
+      dragTarget.style.left = `${x}px`;
+      dragTarget.style.top = `${y}px`;
+
+      const preview = document.getElementById("snapPreview");
+      preview.className = "snap-preview";
+      snapZone = null;
+      if (e.clientX <= 16) {
+        snapZone = "left";
+        preview.classList.add("left");
+      } else if (e.clientX >= window.innerWidth - 16) {
+        snapZone = "right";
+        preview.classList.add("right");
+      }
     });
 
     window.addEventListener("mouseup", () => {
+      if (dragTarget && snapZone) {
+        dragTarget.style.top = "6px";
+        dragTarget.style.height = "calc(100vh - 60px)";
+        dragTarget.style.width = "calc(50% - 10px)";
+        dragTarget.style.left = snapZone === "left" ? "6px" : "calc(50% + 4px)";
+      }
       dragTarget = null;
+      snapZone = null;
+      document.getElementById("snapPreview").className = "snap-preview";
     });
 
-    // Close Start menu when clicking outside
     document.addEventListener("click", (e) => {
-      const menu = document.getElementById("startMenu");
       if (!e.target.closest("#startMenu") && !e.target.closest(".taskbar-center")) {
-        menu.classList.remove("open");
+        document.getElementById("startMenu").classList.remove("open");
+      }
+      if (!e.target.closest("#ctxMenu")) {
+        document.getElementById("ctxMenu").classList.remove("open");
       }
     });
+
+    // Calculator
+    let calcExpr = "";
+    function calcPress(val) {
+      calcExpr += val;
+      document.getElementById("calcDisp").textContent = calcExpr || "0";
+    }
+    function calcClear() {
+      calcExpr = "";
+      document.getElementById("calcDisp").textContent = "0";
+    }
+    function calcEval() {
+      if (!calcExpr) return;
+      if (!/^[0-9+\-*/().\s]+$/.test(calcExpr)) {
+        document.getElementById("calcDisp").textContent = "Error";
+        calcExpr = "";
+        return;
+      }
+      try {
+        const res = Function(`"use strict"; return (${calcExpr})`)();
+        calcExpr = String(res);
+        document.getElementById("calcDisp").textContent = calcExpr;
+      } catch {
+        document.getElementById("calcDisp").textContent = "Error";
+        calcExpr = "";
+      }
+    }
+
+    // Terminal
+    function appendTerm(text) {
+      const out = document.getElementById("termOut");
+      out.textContent += text + "\n";
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function handleTermKey(e) {
+      if (e.key !== "Enter") return;
+      const input = document.getElementById("termInput");
+      const raw = input.value.trim();
+      input.value = "";
+      appendTerm(`PS C:\\Users\\User> ${raw}`);
+      const cmd = raw.toLowerCase();
+      if (!cmd) return;
+      if (cmd === "help") {
+        appendTerm("Commands: help, clear, neofetch, scan, update, lock, brick");
+      } else if (cmd === "clear") {
+        document.getElementById("termOut").textContent = "";
+      } else if (cmd === "neofetch") {
+        appendTerm("OS: Windows 11 Web Mockup (Simulated)\nShell: MockPS 7.4\nTheme: Fluent Mica/Acrylic");
+      } else if (cmd === "scan") {
+        openApp("av");
+        runAvScan();
+      } else if (cmd === "update") {
+        startWindowsUpdateSim();
+      } else if (cmd === "lock") {
+        lockScreen();
+      } else if (cmd === "brick") {
+        triggerBrickScreen();
+      } else {
+        appendTerm(`Unknown command: '${raw}'. Type 'help'.`);
+      }
+    }
+
+    // Paint Canvas
+    const canvas = document.getElementById("paintCanvas");
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    let drawing = false, brushColor = "#111111";
+
+    function setBrushColor(c) { brushColor = c; }
+    function clearPaint() {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    canvas.addEventListener("mousedown", (e) => {
+      drawing = true;
+      const r = canvas.getBoundingClientRect();
+      ctx.beginPath();
+      ctx.moveTo(e.clientX - r.left, e.clientY - r.top);
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!drawing) return;
+      const r = canvas.getBoundingClientRect();
+      ctx.strokeStyle = brushColor;
+      ctx.lineWidth = Number(document.getElementById("brushSize").value);
+      ctx.lineCap = "round";
+      ctx.lineTo(e.clientX - r.left, e.clientY - r.top);
+      ctx.stroke();
+    });
+    window.addEventListener("mouseup", () => { drawing = false; });
+
+    // Fake Antivirus Scan
+    function runAvScan() {
+      const bar = document.getElementById("avBar");
+      const status = document.getElementById("avStatus");
+      let p = 0;
+      bar.style.width = "0%";
+      status.textContent = "Scanning simulated files... 0%";
+      const iv = setInterval(() => {
+        p += 20;
+        bar.style.width = `${p}%`;
+        if (p >= 100) {
+          clearInterval(iv);
+          status.textContent = "Scan complete: 0 real threats found. 1 joke alert detected.";
+        } else {
+          status.textContent = `Scanning simulated files... ${p}%`;
+        }
+      }, 220);
+    }
 
     // Simulated "The Average Virus" -> 100 tabs -> Thermal shutdown (90D)
     function startAverageVirusSim() {
       if (simRunning || bricked || thermalShutdown) return;
       simRunning = true;
-      document.getElementById("startMenu").classList.remove("open");
+      closeMenus();
 
       const desktop = document.getElementById("desktop");
       let count = 0;
@@ -1040,14 +1563,18 @@
       clearInterval(avgInterval);
       simRunning = false;
       thermalShutdown = false;
+      updating = false;
+      locked = false;
       bricked = true;
       backToRecoveryMain();
       document.getElementById("winreStatus").textContent = "";
-      document.getElementById("startMenu").classList.remove("open");
+      closeMenus();
       document.querySelectorAll(".idiot-popup, .avg-popup").forEach(el => el.remove());
       document.querySelectorAll(".window").forEach(w => w.classList.remove("active", "maximized"));
       document.getElementById("bsodOverlay").classList.remove("active");
       document.getElementById("thermalOverlay").classList.remove("active");
+      document.getElementById("lockOverlay").classList.remove("active");
+      document.getElementById("updateOverlay").classList.remove("active");
       document.getElementById("recoveryOverlay").classList.add("active");
     }
 
@@ -1065,6 +1592,11 @@
     }
 
     window.addEventListener("keydown", (e) => {
+      if (locked && e.key === "Enter") {
+        e.preventDefault();
+        unlockScreen();
+        return;
+      }
       if (thermalShutdown && e.key === "Enter") {
         e.preventDefault();
         restartFromThermal();
@@ -1090,7 +1622,7 @@
     function startIdiotSim() {
       if (simRunning || bricked || thermalShutdown) return;
       simRunning = true;
-      document.getElementById("startMenu").classList.remove("open");
+      closeMenus();
 
       const desktop = document.getElementById("desktop");
       let count = 0;
@@ -1172,12 +1704,15 @@
       }, 2000);
     }
 
-    // Clock
+    // Clock & Lock Clock
     function updateClock() {
       const now = new Date();
       const time = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       const date = now.toLocaleDateString([], { month: "numeric", day: "numeric", year: "numeric" });
+      const longDate = now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
       document.getElementById("clock").innerHTML = `${time}<br />${date}`;
+      document.getElementById("lockTime").textContent = time;
+      document.getElementById("lockDate").textContent = longDate;
     }
     updateClock();
     setInterval(updateClock, 15000);
