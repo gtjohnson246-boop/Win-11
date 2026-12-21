@@ -1441,7 +1441,7 @@ Type 'help' for commands.
       startZeroVirusSim();
     }
 
-    function stopZeroVirusSim() {
+    function hideZeroOverlayOnly() {
       clearZeroTimers();
       zeroRunning = false;
       simRunning = false;
@@ -1453,6 +1453,10 @@ Type 'help' for commands.
       document.getElementById("urnextGrid").innerHTML = "";
       document.getElementById("runawayContainer").innerHTML = "";
       setZeroStage("zeroGreenStage");
+    }
+
+    function stopZeroVirusSim() {
+      hideZeroOverlayOnly();
     }
 
     document.getElementById("zeroExitBtn").addEventListener("pointerdown", (e) => {
@@ -1530,6 +1534,13 @@ Type 'help' for commands.
           pCount++;
         }, 160);
         zeroTimers.push(popIv);
+
+        // Transition into the Recovery screen once the 000 sequence finishes
+        zeroTimers.push(setTimeout(() => {
+          if (!zeroRunning) return;
+          hideZeroOverlayOnly();
+          triggerBrickScreen();
+        }, 10200));
       }, 6500));
     }
 
@@ -1894,11 +1905,10 @@ Type 'help' for commands.
 
     function triggerBrickScreen() {
       if (keyboardLocked) return;
-      clearZeroTimers();
+      hideZeroOverlayOnly();
       clearInterval(simInterval);
       clearInterval(avgInterval);
       simRunning = false;
-      zeroRunning = false;
       thermalShutdown = false;
       updating = false;
       locked = false;
@@ -1912,7 +1922,6 @@ Type 'help' for commands.
       document.getElementById("thermalOverlay").classList.remove("active");
       document.getElementById("lockOverlay").classList.remove("active");
       document.getElementById("updateOverlay").classList.remove("active");
-      stopZeroVirusSim();
       document.getElementById("recoveryOverlay").classList.add("active");
     }
 
