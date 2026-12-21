@@ -368,33 +368,212 @@
     }
     .update-overlay.active { display: flex; }
 
-    /* Simulated 000 Virus Overlay */
+    /* Simulated 000 Virus Overlay (Green 000 -> Flashing Roads -> URNEXT Login -> URNEXT.txt Grid + Run Away Popups) */
     .zero-overlay {
       position: fixed;
       inset: 0;
-      z-index: 10005;
-      background: #060608;
-      color: #4ade80;
-      font-family: Consolas, "Lucida Console", "Courier New", monospace;
+      z-index: 10006;
       display: none;
       flex-direction: column;
-      padding: 24px;
       overflow: hidden;
+      font-family: "Segoe UI", system-ui, sans-serif;
     }
     .zero-overlay.active { display: flex; }
-    .zero-banner {
-      color: #ff5c5c;
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    .zero-stream {
+
+    .zero-green-stage {
       flex: 1;
-      font-size: 13px;
-      line-height: 1.35;
-      word-break: break-all;
+      background: #23e623;
+      padding: 18px 24px;
+    }
+    .zero-text {
+      color: #1548b8;
+      font-size: 64px;
+      font-weight: 400;
+      line-height: 1;
+      text-decoration: underline;
+      letter-spacing: 3px;
+    }
+
+    .zero-road-stage {
+      flex: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      position: relative;
       overflow: hidden;
-      opacity: 0.92;
+    }
+    .zero-road-stage.active { display: flex; }
+
+    .road-scene {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      animation: roadFlash 0.22s steps(2, start) infinite;
+    }
+    @keyframes roadFlash {
+      0% { filter: hue-rotate(0deg) contrast(1.1); }
+      50% { filter: hue-rotate(110deg) saturate(2.2) contrast(1.35); }
+    }
+    .road-sky {
+      flex: 1;
+      background: linear-gradient(180deg, #6fa86f 0%, #c8e6c9 100%);
+    }
+    .road-asphalt {
+      flex: 1.25;
+      background: #3a3d40;
+      position: relative;
+      overflow: hidden;
+    }
+    .road-lane {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 8px;
+      height: 100%;
+      background: repeating-linear-gradient(
+        to bottom,
+        #e5e7eb 0 28px,
+        transparent 28px 54px
+      );
+      transform: translateX(-50%);
+    }
+    .road-edge-l, .road-edge-r {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: #d1d5db;
+    }
+    .road-edge-l { left: 26%; transform: skewX(-28deg); }
+    .road-edge-r { right: 26%; transform: skewX(28deg); }
+
+    .zero-restart-stage {
+      flex: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #35217a;
+      color: #ffffff;
+      font-size: 24px;
+      gap: 14px;
+    }
+    .zero-restart-stage.active { display: flex; }
+
+    .zero-login-stage {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: #0d1629;
+      color: #ffffff;
+    }
+    .zero-login-stage.active { display: flex; }
+    .urnext-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: #9ca3af;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 58px;
+    }
+    .urnext-name { font-size: 26px; font-weight: 400; letter-spacing: 1px; }
+    .urnext-pass-box {
+      width: 240px;
+      height: 34px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: 13px;
+    }
+
+    .zero-files-stage {
+      flex: 1;
+      display: none;
+      position: relative;
+      background: #0a0f1d;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .zero-files-stage.active { display: block; }
+
+    .urnext-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+      gap: 8px;
+    }
+    .urnext-file {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      color: #e5e7eb;
+    }
+    .urnext-doc-ico {
+      width: 28px;
+      height: 34px;
+      background: #f3f4f6;
+      border-top: 7px solid #3b82f6;
+      border-radius: 2px;
+    }
+
+    .runaway-popup {
+      position: absolute;
+      width: 210px;
+      background: #f0f0f0;
+      color: #111;
+      border: 1px solid #444;
+      box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.65);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      z-index: 40;
+    }
+    .runaway-bar {
+      background: #e5e5e5;
+      padding: 4px 8px;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #ccc;
+    }
+    .runaway-body {
+      padding: 12px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .runaway-ok {
+      align-self: flex-end;
+      padding: 3px 14px;
+      font-size: 11.5px;
+      background: #e1e1e1;
+      border: 1px solid #777;
+      color: #111;
+    }
+
+    .zero-exit-btn {
+      position: fixed;
+      top: 12px;
+      right: 14px;
+      z-index: 10020;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 5px;
+      cursor: pointer;
     }
 
     /* Simulated Keyboard Not Found (F1) Screen — total soft-lock */
@@ -1059,10 +1238,43 @@ Type 'help' for commands.
     <button class="ctx-item" onclick="triggerBrickScreen()">🧱 Brick (Recovery)</button>
   </div>
 
-  <!-- Simulated 000 Virus Screen -->
+  <!-- Simulated 000 Virus Screen (Video Sequence) -->
   <div class="zero-overlay" id="zeroOverlay">
-    <div class="zero-banner">000 VIRUS SIMULATION — ZERO-FLOOD OVERRIDE (0x00000000)</div>
-    <div class="zero-stream" id="zeroStream"></div>
+    <button class="zero-exit-btn" onclick="stopZeroVirusSim()">Exit Sim</button>
+
+    <div class="zero-green-stage" id="zeroGreenStage">
+      <div class="zero-text">000</div>
+    </div>
+
+    <div class="zero-road-stage" id="zeroRoadStage">
+      <div class="road-scene">
+        <div class="road-sky"></div>
+        <div class="road-asphalt">
+          <div class="road-edge-l"></div>
+          <div class="road-lane"></div>
+          <div class="road-edge-r"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="zero-restart-stage" id="zeroRestartStage">
+      <div class="spinner"></div>
+      <div>Restarting</div>
+    </div>
+
+    <div class="zero-login-stage" id="zeroLoginStage">
+      <div class="urnext-avatar">👤</div>
+      <div class="urnext-name">URNEXT</div>
+      <div class="urnext-pass-box">
+        <span style="opacity:0.75;">Password</span>
+        <span>→</span>
+      </div>
+    </div>
+
+    <div class="zero-files-stage" id="zeroFilesStage">
+      <div class="urnext-grid" id="urnextGrid"></div>
+      <div id="runawayContainer"></div>
+    </div>
   </div>
 
   <!-- Simulated Keyboard Not Found (F1) — complete simulation lock -->
@@ -1105,7 +1317,7 @@ Type 'help' for commands.
       <div class="app-tile" data-name="security antivirus scan" onclick="launchFromStart('av')"><span class="ico">🛡️</span><span>Security</span></div>
       <div class="app-tile" data-name="idiot virus sim meme bsod" onclick="launchIdiotFromStart()"><span class="ico">☻</span><span>Idiot Sim</span></div>
       <div class="app-tile" data-name="the average virus 100 tabs thermal 90d" onclick="launchAverageFromStart()"><span class="ico">🔥</span><span>Average Virus</span></div>
-      <div class="app-tile" data-name="000 virus zero flood" onclick="launchZeroFromStart()"><span class="ico">0️⃣</span><span>000 Virus</span></div>
+      <div class="app-tile" data-name="000 virus urnext run away road" onclick="launchZeroFromStart()"><span class="ico">0️⃣</span><span>000 Virus</span></div>
       <div class="app-tile" data-name="windows update" onclick="launchUpdateFromStart()"><span class="ico">⬇️</span><span>Update Sim</span></div>
       <div class="app-tile" data-name="keyboard error no keyboard f1 bios" onclick="launchKeyboardErrorFromStart()"><span class="ico">⌨️</span><span>No Keyboard</span></div>
     </div>
@@ -1244,7 +1456,7 @@ Type 'help' for commands.
     let zeroRunning = false;
     let simInterval = null;
     let avgInterval = null;
-    let zeroInterval = null;
+    let zeroTimers = [];
 
     function systemBlocked() {
       return bricked || thermalShutdown || locked || updating || keyboardLocked || zeroRunning;
@@ -1270,9 +1482,9 @@ Type 'help' for commands.
 
     function triggerKeyboardError() {
       if (keyboardLocked) return;
+      clearZeroTimers();
       clearInterval(simInterval);
       clearInterval(avgInterval);
-      clearInterval(zeroInterval);
       simRunning = false;
       zeroRunning = false;
       bricked = false;
@@ -1288,10 +1500,40 @@ Type 'help' for commands.
       document.getElementById("kbdOverlay").classList.add("active");
     }
 
-    // Simulated 000 Virus -> zero flood -> simulated reboot
+    // Simulated 000 Virus (Video sequence: 000 green -> road flash -> Restarting -> URNEXT login -> URNEXT.txt grid + "run away" popups)
+    function clearZeroTimers() {
+      zeroTimers.forEach(id => {
+        clearTimeout(id);
+        clearInterval(id);
+      });
+      zeroTimers = [];
+    }
+
+    function setZeroStage(stageId) {
+      ["zeroGreenStage", "zeroRoadStage", "zeroRestartStage", "zeroLoginStage", "zeroFilesStage"].forEach(id => {
+        document.getElementById(id).style.display = "none";
+        document.getElementById(id).classList.remove("active");
+      });
+      const el = document.getElementById(stageId);
+      if (stageId === "zeroGreenStage") {
+        el.style.display = "block";
+      } else {
+        el.classList.add("active");
+      }
+    }
+
     function launchZeroFromStart() {
       closeMenus();
       startZeroVirusSim();
+    }
+
+    function stopZeroVirusSim() {
+      clearZeroTimers();
+      document.getElementById("zeroOverlay").classList.remove("active");
+      document.getElementById("urnextGrid").innerHTML = "";
+      document.getElementById("runawayContainer").innerHTML = "";
+      zeroRunning = false;
+      simRunning = false;
     }
 
     function startZeroVirusSim() {
@@ -1302,33 +1544,70 @@ Type 'help' for commands.
       document.querySelectorAll(".idiot-popup, .avg-popup").forEach(el => el.remove());
       document.querySelectorAll(".window").forEach(w => w.classList.remove("active", "maximized"));
 
-      const overlay = document.getElementById("zeroOverlay");
-      const stream = document.getElementById("zeroStream");
-      stream.textContent = "";
-      overlay.classList.add("active");
+      clearZeroTimers();
+      document.getElementById("urnextGrid").innerHTML = "";
+      document.getElementById("runawayContainer").innerHTML = "";
+      document.getElementById("zeroOverlay").classList.add("active");
+      setZeroStage("zeroGreenStage");
 
-      let ticks = 0;
-      const chunk = "000 0000 00000000 0x00000000 ".repeat(14);
-      zeroInterval = setInterval(() => {
-        if (keyboardLocked) {
-          clearInterval(zeroInterval);
-          return;
+      // Step 2: Flashing road images
+      zeroTimers.push(setTimeout(() => {
+        if (!zeroRunning) return;
+        setZeroStage("zeroRoadStage");
+      }, 1500));
+
+      // Step 3: "Restarting"
+      zeroTimers.push(setTimeout(() => {
+        if (!zeroRunning) return;
+        setZeroStage("zeroRestartStage");
+      }, 3300));
+
+      // Step 4: "URNEXT" login screen
+      zeroTimers.push(setTimeout(() => {
+        if (!zeroRunning) return;
+        setZeroStage("zeroLoginStage");
+      }, 4800));
+
+      // Step 5: Desktop full of URNEXT.txt files + cascading "run away" popups
+      zeroTimers.push(setTimeout(() => {
+        if (!zeroRunning) return;
+        setZeroStage("zeroFilesStage");
+
+        const grid = document.getElementById("urnextGrid");
+        for (let i = 0; i < 64; i++) {
+          const item = document.createElement("div");
+          item.className = "urnext-file";
+          item.innerHTML = `<div class="urnext-doc-ico"></div><span>URNEXT.txt</span>`;
+          grid.appendChild(item);
         }
-        stream.textContent += chunk;
-        if (stream.textContent.length > 9000) {
-          stream.textContent = stream.textContent.slice(-6000);
-        }
-        ticks++;
-        if (ticks >= 24) {
-          clearInterval(zeroInterval);
-          setTimeout(() => {
-            if (keyboardLocked) return;
-            overlay.classList.remove("active");
-            zeroRunning = false;
-            triggerReboot();
-          }, 400);
-        }
-      }, 90);
+
+        const container = document.getElementById("runawayContainer");
+        let pCount = 0;
+        const popIv = setInterval(() => {
+          if (!zeroRunning || pCount >= 18) {
+            clearInterval(popIv);
+            return;
+          }
+          const pop = document.createElement("div");
+          pop.className = "runaway-popup";
+          pop.style.left = `${40 + pCount * 22}px`;
+          pop.style.top = `${36 + pCount * 18}px`;
+          pop.style.zIndex = 50 + pCount;
+          pop.innerHTML = `
+            <div class="runaway-bar">
+              <span>Not okay</span>
+              <span>✕</span>
+            </div>
+            <div class="runaway-body">
+              <div>run away</div>
+              <button class="runaway-ok" onclick="this.closest('.runaway-popup').remove()">OK</button>
+            </div>
+          `;
+          container.appendChild(pop);
+          pCount++;
+        }, 160);
+        zeroTimers.push(popIv);
+      }, 6500));
     }
 
     function focusWin(win) {
@@ -1670,7 +1949,7 @@ Type 'help' for commands.
       const maxTabs = 100;
 
       function spawnAvgTab() {
-        if (bricked || thermalShutdown || keyboardLocked) return;
+        if (bricked || thermalShutdown || keyboardLocked || zeroRunning) return;
         const pop = document.createElement("div");
         pop.className = "avg-popup";
         const maxLeft = Math.max(10, desktop.clientWidth - 240);
@@ -1694,7 +1973,7 @@ Type 'help' for commands.
         if (count >= maxTabs) {
           clearInterval(avgInterval);
           setTimeout(() => {
-            if (!bricked && !keyboardLocked) triggerThermalShutdown();
+            if (!bricked && !keyboardLocked && !zeroRunning) triggerThermalShutdown();
           }, 500);
         }
       }
@@ -1747,9 +2026,9 @@ Type 'help' for commands.
 
     function triggerBrickScreen() {
       if (keyboardLocked) return;
+      clearZeroTimers();
       clearInterval(simInterval);
       clearInterval(avgInterval);
-      clearInterval(zeroInterval);
       simRunning = false;
       zeroRunning = false;
       thermalShutdown = false;
@@ -1821,7 +2100,7 @@ Type 'help' for commands.
       const maxPopups = 10;
 
       function spawnPopup() {
-        if (bricked || thermalShutdown || keyboardLocked) return;
+        if (bricked || thermalShutdown || keyboardLocked || zeroRunning) return;
         const pop = document.createElement("div");
         pop.className = "idiot-popup";
         const maxLeft = Math.max(20, desktop.clientWidth - 300);
@@ -1845,7 +2124,7 @@ Type 'help' for commands.
         if (count >= maxPopups) {
           clearInterval(simInterval);
           setTimeout(() => {
-            if (!bricked && !thermalShutdown && !keyboardLocked) triggerBSOD();
+            if (!bricked && !thermalShutdown && !keyboardLocked && !zeroRunning) triggerBSOD();
           }, 650);
         }
       }
@@ -1855,7 +2134,7 @@ Type 'help' for commands.
     }
 
     function triggerBSOD() {
-      if (bricked || thermalShutdown || keyboardLocked) return;
+      if (bricked || thermalShutdown || keyboardLocked || zeroRunning) return;
       const bsod = document.getElementById("bsodOverlay");
       const progressEl = document.getElementById("bsodProgress");
       bsod.classList.add("active");
@@ -1864,7 +2143,7 @@ Type 'help' for commands.
       progressEl.textContent = "0% complete";
 
       const timer = setInterval(() => {
-        if (bricked || thermalShutdown || keyboardLocked) {
+        if (bricked || thermalShutdown || keyboardLocked || zeroRunning) {
           clearInterval(timer);
           return;
         }
